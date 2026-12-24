@@ -7,9 +7,9 @@ Cloud-robust flood mapping that fuses Sentinel-1 radar and Sentinel-2 optical im
 2. In **Settings**, choose **Accelerator: GPU T4 x2** and turn **Internet: On**. No dataset has to be attached.
 3. First set `QUICK = True` in Section 1 and run all cells. This is a short check on a few chips; its scores mean nothing.
 4. Set `QUICK = False` and use **Save Version → Save & Run All**.
-5. If the session ends before all runs finish, open a new session, attach the previous version's output (**Add Input → Your Work**), and run again. Finished runs are skipped.
+5. If the session ends before all runs finish, open a new session, attach the previous version's output (**Add Input → Your Work**), and run again. Finished runs are skipped, and an interrupted run continues from its last checkpoint (saved 8 times per run).
 
-Training stops starting new runs after `TIME_BUDGET_H` (10 hours), so the tables and figures are always made. The first log line of each run shows its speed.
+Training stops starting new runs after `TIME_BUDGET_H` (10 hours), so the tables and figures are always made. The first log line of each run shows its speed. With two GPUs, two models train at the same time.
 
 ## What it does
 - Downloads [Sen1Floods11](https://github.com/cloudtostreet/Sen1Floods11) (about 35 GB) and packs it into a 12 GB cache.
