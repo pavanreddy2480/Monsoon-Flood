@@ -1,0 +1,6 @@
+work/
+.ipynb_checkpoints/
+__pycache__/
+results/
+runs/
+runs_quick/
