@@ -13,6 +13,8 @@ New here? [`docs/PROJECT_EXPLAINED.md`](docs/PROJECT_EXPLAINED.md) explains the 
 
 Training stops starting new runs after `TIME_BUDGET_H` (10 hours), so the tables and figures are always made. The first log line of each run shows its speed. With two GPUs, two models train at the same time.
 
+**Read the [project report (draft)](docs/REPORT.md)** for the method, results and limitations.
+
 ## Results (run 2)
 Water IoU in % on the 90 official test chips. Weak pre-training, then hand fine-tuning; mean ± SD over three seeds. "Realistic" clouds are opaque, and the model is not told where they are.
 
