@@ -1,0 +1,21 @@
+condition,versus,label,seeds,diff,low,high,clear_difference
+clear_0,SAR only,ft,3,18.6,11.34,28.41,True
+clear_0,Optical only,ft,3,0.4,-1.46,1.73,False
+clear_0,Early fusion,ft,3,1.13,-0.04,3.0,False
+clear_0,Concatenation,ft,3,-0.3,-2.28,0.8,False
+blank_50,SAR only,ft,3,11.0,5.74,18.4,True
+blank_50,Optical only,ft,3,9.44,5.1,14.07,True
+blank_50,Early fusion,ft,3,1.27,-0.21,3.23,False
+blank_50,Concatenation,ft,3,0.64,-1.99,2.92,False
+blank_100,SAR only,ft,3,0.86,-0.55,2.8,False
+blank_100,Optical only,ft,3,57.98,47.12,66.78,True
+blank_100,Early fusion,ft,3,1.89,0.22,4.08,True
+blank_100,Concatenation,ft,3,0.06,-1.96,1.65,False
+real_50,SAR only,ft,3,10.55,5.67,17.47,True
+real_50,Optical only,ft,3,10.84,5.83,16.07,True
+real_50,Early fusion,ft,3,0.74,-0.5,2.69,False
+real_50,Concatenation,ft,3,1.16,-1.42,3.56,False
+real_100,SAR only,ft,3,0.88,-0.53,2.79,False
+real_100,Optical only,ft,3,63.26,51.75,72.02,True
+real_100,Early fusion,ft,3,1.06,-0.6,3.33,False
+real_100,Concatenation,ft,3,0.35,-1.78,2.09,False

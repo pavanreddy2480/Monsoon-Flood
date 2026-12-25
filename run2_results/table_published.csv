@@ -1,0 +1,13 @@
+Model,Test water IoU,Bolivia water IoU,Source
+U-Net,80.69,,reported
+U-Net Base,84.03,70.57,reported
+Prithvi-EO-2.0 300M,82.2,,reported
+Prithvi-EO-2.0 600M,82.5,,reported
+TerraMindv1-B,82.9,,reported
+U-Prithvi,82.22,79.68,reported
+Prithvi-CAFE,83.41,81.37,reported
+SAR only (this notebook),67.33,51.9,measured here
+Optical only (this notebook),85.52,82.97,measured here
+Early fusion (this notebook),84.8,81.72,measured here
+Concatenation (this notebook),86.23,81.67,measured here
+Cross-attention (ours) (this notebook),85.93,82.3,measured here

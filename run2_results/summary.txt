@@ -1,0 +1,45 @@
+Runs finished: 56 of 56. Water IoU on the official test split, in %.
+Main label setting, chosen on validation data: ft
+
+Labels: hand
+  clear 0%   best: Concatenation (85.8)   SAR only 69.6, Optical only 83.3, Early fusion 84.2, Concatenation 85.8, Cross-attention (ours) 85.7
+  blank 50%  best: Cross-attention (ours) (78.2)   SAR only 69.6, Optical only 67.4, Early fusion 76.5, Concatenation 77.5, Cross-attention (ours) 78.2
+  real 50%   best: Cross-attention (ours) (77.2)   SAR only 69.6, Optical only 65.7, Early fusion 76.7, Concatenation 76.6, Cross-attention (ours) 77.2
+  blank 100% best: SAR only (69.6)   SAR only 69.6, Optical only 8.0, Early fusion 66.4, Concatenation 68.5, Cross-attention (ours) 69.2
+  real 100%  best: SAR only (69.6)   SAR only 69.6, Optical only 7.7, Early fusion 67.8, Concatenation 68.7, Cross-attention (ours) 69.0
+
+Labels: s2
+  clear 0%   best: Optical only (83.9)   SAR only 69.1, Optical only 83.9, Early fusion 82.4, Concatenation 83.8, Cross-attention (ours) 83.2
+  blank 50%  best: Concatenation (75.6)   SAR only 69.1, Optical only 66.4, Early fusion 74.0, Concatenation 75.6, Cross-attention (ours) 75.2
+  real 50%   best: Concatenation (75.2)   SAR only 69.1, Optical only 65.3, Early fusion 74.0, Concatenation 75.2, Cross-attention (ours) 74.9
+  blank 100% best: Concatenation (69.9)   SAR only 69.1, Optical only 12.5, Early fusion 68.0, Concatenation 69.9, Cross-attention (ours) 69.2
+  real 100%  best: Concatenation (70.0)   SAR only 69.1, Optical only 11.4, Early fusion 67.0, Concatenation 70.0, Cross-attention (ours) 69.1
+
+Labels: ft
+  clear 0%   best: Concatenation (86.2)   SAR only 67.3, Optical only 85.5, Early fusion 84.8, Concatenation 86.2, Cross-attention (ours) 85.9
+  blank 50%  best: Cross-attention (ours) (78.3)   SAR only 67.3, Optical only 68.9, Early fusion 77.1, Concatenation 77.7, Cross-attention (ours) 78.3
+  real 50%   best: Cross-attention (ours) (77.9)   SAR only 67.3, Optical only 67.0, Early fusion 77.1, Concatenation 76.7, Cross-attention (ours) 77.9
+  blank 100% best: Cross-attention (ours) (68.2)   SAR only 67.3, Optical only 10.2, Early fusion 66.3, Concatenation 68.1, Cross-attention (ours) 68.2
+  real 100%  best: Cross-attention (ours) (68.2)   SAR only 67.3, Optical only 4.9, Early fusion 67.1, Concatenation 67.9, Cross-attention (ours) 68.2
+
+Cross-attention minus the other models (95 % interval over chips)
+  clear_0    vs SAR only       +18.6 [+11.3, +28.4]
+  clear_0    vs Optical only   +0.4 [-1.5, +1.7]   not a clear difference
+  clear_0    vs Early fusion   +1.1 [-0.0, +3.0]   not a clear difference
+  clear_0    vs Concatenation  -0.3 [-2.3, +0.8]   not a clear difference
+  blank_50   vs SAR only       +11.0 [+5.7, +18.4]
+  blank_50   vs Optical only   +9.4 [+5.1, +14.1]
+  blank_50   vs Early fusion   +1.3 [-0.2, +3.2]   not a clear difference
+  blank_50   vs Concatenation  +0.6 [-2.0, +2.9]   not a clear difference
+  blank_100  vs SAR only       +0.9 [-0.6, +2.8]   not a clear difference
+  blank_100  vs Optical only   +58.0 [+47.1, +66.8]
+  blank_100  vs Early fusion   +1.9 [+0.2, +4.1]
+  blank_100  vs Concatenation  +0.1 [-2.0, +1.6]   not a clear difference
+  real_50    vs SAR only       +10.5 [+5.7, +17.5]
+  real_50    vs Optical only   +10.8 [+5.8, +16.1]
+  real_50    vs Early fusion   +0.7 [-0.5, +2.7]   not a clear difference
+  real_50    vs Concatenation  +1.2 [-1.4, +3.6]   not a clear difference
+  real_100   vs SAR only       +0.9 [-0.5, +2.8]   not a clear difference
+  real_100   vs Optical only   +63.3 [+51.8, +72.0]
+  real_100   vs Early fusion   +1.1 [-0.6, +3.3]   not a clear difference
+  real_100   vs Concatenation  +0.3 [-1.8, +2.1]   not a clear difference

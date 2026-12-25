@@ -11,6 +11,26 @@ Cloud-robust flood mapping that fuses Sentinel-1 radar and Sentinel-2 optical im
 
 Training stops starting new runs after `TIME_BUDGET_H` (10 hours), so the tables and figures are always made. The first log line of each run shows its speed. With two GPUs, two models train at the same time.
 
+## Results (run 2)
+Water IoU in % on the 90 official test chips. Weak pre-training, then hand fine-tuning; mean ± SD over three seeds. "Realistic" clouds are opaque, and the model is not told where they are.
+
+| Model | Clear | 50 % realistic cloud | 100 % realistic cloud | Bolivia (unseen), clear |
+|---|---|---|---|---|
+| SAR only | 67.3 ± 1.0 | 67.3 ± 1.0 | 67.3 ± 1.0 | 51.9 ± 8.0 |
+| Optical only | 85.5 ± 0.5 | 67.0 ± 0.6 | 4.9 ± 6.0 | 83.0 ± 0.1 |
+| Early fusion | 84.8 ± 0.1 | 77.1 ± 0.6 | 67.1 ± 0.6 | 81.7 ± 0.5 |
+| Concatenation | 86.2 ± 0.2 | 76.7 ± 0.3 | 67.9 ± 1.1 | 81.7 ± 1.2 |
+| Cross-attention (ours) | 85.9 ± 0.7 | 77.9 ± 0.6 | 68.2 ± 0.5 | 82.3 ± 0.5 |
+
+![IoU against cloud cover](run2_results/fig_cloud_curves_ft.png)
+
+- At 50 % cloud, cross-attention beats SAR-only and optical-only by 10–11 points (95 % intervals exclude zero).
+- Cross-attention and concatenation are tied: every interval includes zero.
+- Training with synthetic clouds matters most. Without it, IoU at 50 % realistic cloud falls from 77.3 to 43.5 (hand labels, one seed).
+- The Bihar flood-duration map uses radar only and probably misses water. On clear dates it finds 57 % of the area that a simple water index marks, and fusion finds 78 %. The index itself tends to mark too much.
+
+All tables and figures are in [`run2_results/`](run2_results).
+
 ## What it does
 - Downloads [Sen1Floods11](https://github.com/cloudtostreet/Sen1Floods11) (about 35 GB) and packs it into a 12 GB cache.
 - Builds radar, optical and terrain features, and adds synthetic clouds with real cloud shapes from Indian monsoon scenes.
