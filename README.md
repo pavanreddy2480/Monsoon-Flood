@@ -2,6 +2,8 @@
 
 Cloud-robust flood mapping that fuses Sentinel-1 radar and Sentinel-2 optical images with reliability-gated cross-attention. Everything is in one notebook: [`monsoon_flood_mapping.ipynb`](monsoon_flood_mapping.ipynb).
 
+New here? [`docs/PROJECT_EXPLAINED.md`](docs/PROJECT_EXPLAINED.md) explains the whole project in simple words, with real data samples and diagrams.
+
 ## Run on Kaggle
 1. Create a notebook with **File → Import Notebook** and upload `monsoon_flood_mapping.ipynb`.
 2. In **Settings**, choose **Accelerator: GPU T4 x2** and turn **Internet: On**. No dataset has to be attached.
