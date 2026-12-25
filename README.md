@@ -14,9 +14,14 @@ Training stops starting new runs after `TIME_BUDGET_H` (10 hours), so the tables
 ## What it does
 - Downloads [Sen1Floods11](https://github.com/cloudtostreet/Sen1Floods11) (about 35 GB) and packs it into a 12 GB cache.
 - Builds radar, optical and terrain features, and adds synthetic clouds with real cloud shapes from Indian monsoon scenes.
-- Trains five models (SAR only, optical only, early fusion, concatenation, cross-attention) on weak labels, hand labels, and weak labels followed by hand fine-tuning, with three seeds for the main comparison.
+- Trains five models (SAR only, optical only, early fusion, concatenation, cross-attention) on weak labels, hand labels, and weak labels followed by hand fine-tuning, with three seeds each.
 - Scores them on hand labels at 0–100 % cloud cover, with bootstrap intervals, ablations, an unseen location (Bolivia) and per-event results.
+- Checks that nothing of the ground is visible through the synthetic clouds.
 - Maps flood duration over the 2021 monsoon in Bihar. Assam and the Sundarbans can be selected.
 
 ## Output
 `results.zip` holds the tables, figures, `summary.txt` and the hydroperiod GeoTIFFs. Model weights and per-run scores are in `runs/`.
+
+## Versions
+- **Version 2:** opaque synthetic clouds, a supervised reliability gate, a radar head, better pre-training labels, and a flood-duration map that uses radar on every date.
+- **Version 1:** its "realistic cloud" scores are not valid, because the synthetic clouds let 3 % of the ground signal through. Do not use them.
