@@ -2,7 +2,7 @@
 
 This document explains the whole project from the problem to the results. Each section starts with a simple idea and then gives the real details. You don't need to know anything about satellites or AI to follow it.
 
-> **Status (25 December 2026).** The code is at version 2, which still needs its full training run on Kaggle. The scores here come from version 1, and only the ones that are still valid are shown. They are marked **preliminary**. See [Section 12](#12-what-we-have-found-so-far-preliminary).
+> **The result in one line:** using both satellites together is about 10 points better than using either one alone when half of the sky is cloudy, but our cross-attention is not clearly better than a simpler way of joining them. See [Section 12](#12-what-we-have-found).
 
 **Contents**
 
@@ -17,7 +17,7 @@ This document explains the whole project from the problem to the results. Each s
 9. [The five models](#9-the-five-models)
 10. [How the model learns](#10-how-the-model-learns)
 11. [How we check the model](#11-how-we-check-the-model)
-12. [What we have found so far (preliminary)](#12-what-we-have-found-so-far-preliminary)
+12. [What we have found](#12-what-we-have-found)
 13. [Using it on a real monsoon in Bihar](#13-using-it-on-a-real-monsoon-in-bihar)
 14. [How we get insights from the data](#14-how-we-get-insights-from-the-data)
 15. [Limitations](#15-limitations)
@@ -424,7 +424,7 @@ This is the whole reason for the project, in one pixel.
 
 In version 1, the realistic clouds were not fully solid. They let 3% of the ground show through, like thin curtains. The models learned to peek: the optical-only model scored 69% under "full" cloud, where it should see nothing.
 
-In version 2 the clouds are fully solid. The notebook also runs a **leak check**: it puts the same cloud over two different places and stops with an error if the covered pixels are not identical.
+In version 2 the clouds are fully solid, and the optical-only model drops to 4.9% under full cloud, as it should. All scores in this document are from version 2. The notebook also runs a **leak check**: it puts the same cloud over two different places and stops with an error if the covered pixels are not identical.
 
 ---
 
@@ -595,7 +595,7 @@ The encoder is a **ResNet-34**, a well-known image network. It starts with knowl
         0.9      x     0.1   =       0.09     cloudy: almost silent
 ```
 
-We made the clouds ourselves, so we know exactly where they are. That lets us **teach the gate directly**. In version 1 nobody told the gate what its job was, and it gave 0.89 everywhere, cloud or no cloud.
+We made the clouds ourselves, so we know exactly where they are. That lets us **teach the gate directly**. In our first version nobody told the gate what its job was, and it gave 0.89 everywhere, cloud or no cloud. Now it gives 0.00 under cloud and 0.96 in clear areas.
 
 **Part 2: cross-attention.** Each spot can ask the other image a question and collect the answer from the most helpful spots.
 
@@ -754,65 +754,127 @@ The model gives a probability such as 0.7. We need a cut-off to turn it into "wa
 
 ---
 
-## 12. What we have found so far (preliminary)
+## 12. What we have found
 
-> **Read this first.**
->
-> - These scores are from **version 1**. Version 2 needs a new run, and its scores will replace these.
-> - Version 1's "realistic cloud" scores are **wrong** because of the leaking clouds ([Section 7.4](#74-a-mistake-we-found-and-fixed)), so they are not shown.
-> - The scores below don't use those clouds in the test. The leaky clouds were still part of version 1's training, so the numbers may change.
+> These are the results of the full **version 2** run on Kaggle: all 56 training runs finished. Every table and figure is in [`run2_results/`](../run2_results).
 
-**Water IoU (%) on the 90 test chips, clouds removed ("blanking"), average of 3 seeds, weak labels then hand fine-tuning:**
+### 12.1 The main scores
+
+Water IoU (%) on the 90 test chips. The models learned from weak labels and then from hand labels (`ft`). This setting was chosen on the validation chips. Each number is the average of 3 seeds.
+
+**Realistic clouds (the model is not told where they are):**
 
 | Model | 0% cloud | 25% | 50% | 75% | 100% cloud |
 |---|---:|---:|---:|---:|---:|
-| SAR only | 67.5 | 67.5 | 67.5 | 67.5 | 67.5 |
-| Optical only | 83.9 | 77.5 | 67.8 | 57.1 | 8.3 |
-| Early fusion | 81.2 | 77.8 | 74.3 | 70.3 | 66.9 |
-| Concatenation | 84.5 | 80.9 | 76.4 | 71.8 | 67.2 |
-| Cross-attention (ours) | 84.1 | 80.1 | 76.4 | 72.2 | 66.8 |
+| SAR only | 67.3 | 67.3 | 67.3 | 67.3 | 67.3 |
+| Optical only | 85.5 | 77.0 | 67.0 | 54.0 | 4.9 |
+| Early fusion | 84.8 | 80.9 | 77.1 | 72.3 | 67.1 |
+| Concatenation | **86.2** | **81.6** | 76.7 | 72.0 | 67.9 |
+| Cross-attention (ours) | 85.9 | **81.6** | **77.9** | **73.5** | **68.2** |
+
+**Clouds removed (the model is told):**
+
+| Model | 0% cloud | 25% | 50% | 75% | 100% cloud |
+|---|---:|---:|---:|---:|---:|
+| SAR only | 67.3 | 67.3 | 67.3 | 67.3 | 67.3 |
+| Optical only | 85.5 | 78.7 | 68.9 | 58.4 | 10.2 |
+| Early fusion | 84.8 | 81.1 | 77.1 | 71.8 | 66.3 |
+| Concatenation | **86.2** | **82.3** | 77.7 | 73.0 | 68.1 |
+| Cross-attention (ours) | 85.9 | 82.1 | **78.3** | **74.0** | **68.2** |
+
+Bold marks the highest number in each column. It doesn't mean that the difference is real: the three fusion models are very close to each other.
 
 ```
-  Water IoU    (each # is about 2.5 points)
+  Water IoU, realistic clouds    (each # is about 2.5 points)
 
   CLEAR SKY
-    SAR only         ###########################          67.5
-    Optical only     ##################################   83.9
-    Cross-attention  ##################################   84.1
+    SAR only         ###########################          67.3
+    Optical only     ##################################   85.5
+    Cross-attention  ##################################   85.9
 
   50% CLOUD
-    SAR only         ###########################          67.5
-    Optical only     ###########################          67.8
-    Cross-attention  ###############################      76.4   <-- fusion wins
+    SAR only         ###########################          67.3
+    Optical only     ###########################          67.0
+    Cross-attention  ###############################      77.9   <-- fusion wins
 
   100% CLOUD
-    SAR only         ###########################          67.5
-    Optical only     ###                                   8.3   <-- blind
-    Cross-attention  ###########################          66.8   <-- falls back on radar
+    SAR only         ###########################          67.3
+    Optical only     ##                                    4.9   <-- blind
+    Cross-attention  ###########################          68.2   <-- falls back on radar
 ```
 
-**What this says in plain words**
+![Water IoU against cloud cover for all five models](../run2_results/fig_cloud_curves_ft.png)
 
-1. **Using both satellites works.** At 50% cloud, our model beats each single satellite by almost 9 points. In clear sky it matches optical, and under full cloud it matches radar.
-2. **Our cross-attention did not beat simple concatenation.** The two are tied. In version 1 the gate never learned its job. Version 2 fixes that, but it may still end in a tie, and that would be an honest finding too.
-3. **AI helps.** In clear sky, the simple water-index rule scores 64.5 and the radar threshold rule scores 54.6. The best AI models reach about 84.
-4. **A few good labels may beat many rough ones.** With one seed, the 252 hand-labelled chips alone gave 86.2 for our model. The "agree" labels gave only 71.7. Our explanation is that the robots disagree on the hard pixels, so skipping those means the model never learns them.
-5. **It works in a new place.** On Bolivia, which it never saw, our model scores 82.2.
-6. **Some places are harder.** Our model scores 89.2 on the Indian test chips, but only 62.1 on Ghana and 65.9 on Paraguay.
+**How to read the curves:** the blue line (radar) is flat, because clouds don't affect it. The orange line (optical) starts high and falls off a cliff. The fusion lines start as high as optical and come down gently to the radar line. The bottom row scores only the pixels under the clouds.
 
-**What version 2 changes**
+### 12.2 See it with your own eyes
 
-| Weak point in version 1 | Fix in version 2 |
-|---|---|
-| Clouds leaked the ground | Solid clouds and an automatic leak check |
-| The gate learned nothing | It is taught directly where the clouds are |
-| Radar was weak on its own | The radar head |
-| Fine-tuning started from "agree" labels | It now starts from the better "s2" labels |
-| Hand labels had only one seed | Three seeds |
+Each row is a test chip with 50% realistic cloud. **Blue** is water found correctly, **red** is water that was missed, **orange** is a false alarm, and **grey** has no label.
 
-In a short test of version 2, the gate gave 0.20 under realistic cloud and 0.93 in clear areas. That test used very little training, so it only shows that the fix works. It doesn't tell us the final scores.
+![Example predictions with half of the optical image under cloud](../run2_results/fig_examples.png)
 
-<!-- After the version 2 Kaggle run: replace the table, the bars and the findings above, and add the realistic-cloud scores. -->
+Look at the **India** row. The optical-only model loses the river where the cloud is (red). Our model follows the river under the cloud, because it uses radar there. The **Pakistan** row is a hard one: radar misses most of the water, so fusion misses much of it under the cloud too.
+
+### 12.3 Answers to our four questions
+
+**Question 1: is cross-attention the best way to join the two satellites?**
+Joining them clearly helps, but attention is **not** clearly better than simple concatenation.
+
+| At 50% realistic cloud, our model compared with... | Difference | Likely range | Real difference? |
+|---|---:|---:|---|
+| SAR only | +10.5 | 5.7 to 17.5 | **Yes** |
+| Optical only | +10.8 | 5.8 to 16.1 | **Yes** |
+| Early fusion | +0.7 | -0.5 to 2.7 | Can't tell |
+| Concatenation | +1.2 | -1.4 to 3.6 | Can't tell |
+
+When the likely range includes 0, the difference could be luck. In clear sky our model beats SAR only by 18.6 points and ties with optical only.
+
+**Question 2: what do clouds do?**
+The optical-only model falls from 85.5 to 4.9. At about half cloud it is no better than radar. The fusion models lose accuracy slowly, and under full cloud they are as good as radar.
+
+**Question 3: which labels teach best?**
+Water IoU of our model in clear sky, first seed only:
+
+```
+    otsu    (copy the radar robot)       #######################              57.8
+    agree   (where both robots agree)    ############################         70.9
+    s2      (copy the optical robot)     #################################    83.5
+    hand    (the teacher)                ##################################   85.8
+    ft      (s2, then the teacher)       ###################################  86.7
+```
+
+- Among the weak labels, the **optical robot's are best** for our model, and the radar robot's are worst.
+- "Agree" sounds safe but does badly. Our explanation is that the robots disagree on the hard pixels, so the model never practises them.
+- Over 3 seeds, the 252 hand-labelled chips alone give 85.7, and thousands of `s2` chips alone give 83.2. **A few good labels beat many rough ones.** Using both gives 85.9, which is about the same as hand labels alone.
+
+**Question 4: does it work for India?**
+Our model scores **91.3** on the 14 Indian test chips, one of its better results. The Bihar maps show a believable flood season but probably miss some water ([Section 13](#13-using-it-on-a-real-monsoon-in-bihar)).
+
+### 12.4 Which parts of the model matter?
+
+We removed one part at a time (hand labels, one seed):
+
+| Version of our model | Clear sky | 50% realistic cloud | 100% realistic cloud |
+|---|---:|---:|---:|
+| Full model | 85.8 | 77.3 | 68.9 |
+| **Without cloud training** | 86.7 | **43.5** | **37.0** |
+| Without terrain clues | 85.3 | 75.0 | 66.2 |
+| Raw bands only, no added clues | 84.9 | 75.9 | 68.7 |
+| Without the radar head | 86.0 | 78.1 | 67.7 |
+| Without the reliability gate | 86.3 | 78.0 | 69.9 |
+
+- **Practising with pretend clouds matters most by far.** Without it, the score at 50% cloud falls from 77.3 to 43.5, which is worse than using radar alone.
+- **Terrain and the other added clues** seem to help a little under cloud.
+- **The gate does its job, but the job turned out not to be needed.** It trusts optical 0.00 under cloud and 0.96 in clear areas, which is almost perfect. But removing it doesn't lower the score. The likely reason is that the rest of the model learns to spot clouds by itself during cloud training.
+
+Differences of a point or two may be luck, because these tests used one seed.
+
+### 12.5 Other useful findings
+
+- **AI helps.** In clear sky the simple water-index rule scores 64.5 and the radar threshold rule scores 54.6. Our model scores 85.9.
+- **It works in a new place.** On Bolivia, which it never saw, our model scores 82.3. SAR only scores 51.9 there.
+- **Some places are harder.** In clear sky our model scores 94.5 on the Mekong chips, but 71.0 on Paraguay and 58.9 on Ghana.
+- **It finds flood water, not only rivers.** In clear sky it finds 99.4% of the permanent water and 89.7% of the other water. At 50% realistic cloud it finds 99.5% and 81.8%.
 
 ---
 
@@ -855,26 +917,43 @@ This number is called the **hydroperiod**: the share of observed dates on which 
 
 **Why radar only here?** In version 1 we used optical images on dates when they were clear. The mapped water area then jumped with the *weather*. On 7 September 2021, the same model mapped 187 km² with optical and 125 km² without it. Using the same input on every date makes the dates comparable. For dates with a clear optical image, version 2 also makes a map with both satellites, as a cross-check.
 
-**Early look (preliminary, version 1 model, radar input only).** The area is about 236 km²:
+**What we found.** The area is about 236 km²:
 
 ```
-  Water area, km2
-   3 Jun   21  ####
-  15 Jun   18  ####
-  27 Jun   42  ########
-   9 Jul  168  ##################################
-  21 Jul  181  ####################################
-   2 Aug  163  #################################
-  14 Aug  137  ###########################
-  26 Aug  160  ################################
-   7 Sep  125  #########################
-  19 Sep   97  ###################
-   1 Oct   39  ########
-  13 Oct   51  ##########
-  25 Oct  114  #######################
+  Water area from radar, km2
+   3 Jun    23  #####
+  15 Jun    25  #####
+  27 Jun    53  ###########
+   9 Jul   162  ################################
+  21 Jul   169  ##################################
+   2 Aug   155  ###############################
+  14 Aug   132  ##########################
+  26 Aug   154  ###############################
+   7 Sep   134  ###########################
+  19 Sep   101  ####################
+   1 Oct    57  ###########
+  13 Oct    64  #############
+  25 Oct   112  ######################
 ```
 
-The water rises sharply in early July, stays high through August, and drains in September. That is the shape we expect from a monsoon. The rise on 25 October is unusual, and we should check it before we trust it.
+![Radar image, hydroperiod map and seasonal flooding map for Bihar](../run2_results/fig_hydroperiod.png)
+
+In the maps, darker blue means that the spot was under water on more dates.
+
+- **The season has a clear shape.** Water rises sharply in early July, peaks on 21 July at 169 km² (about 72% of the area), stays high through August, and drains in September.
+- **It rises again in late October.** On that date the maps that use the optical image also show more water than on 1 October, so it's not only a radar effect. We haven't checked the cause.
+
+**Does radar miss water here? Probably, yes.** On the 7 dates with a usable optical image, we compared three ways of mapping the same clear ground:
+
+```
+  Total water area found, compared with the simple water index (= 100)
+
+    Simple water index (MNDWI > 0)   ########################################  100
+    Our model, both satellites       ###############################            78
+    Our model, radar only            #######################                    57
+```
+
+The simple index tends to mark too much, such as wet soil, so the true gap is smaller than it looks. Still, the Bihar flood areas are best read as **low estimates**.
 
 We have **no hand labels in Bihar**, so this shows how the model can be used. It doesn't prove how accurate it is there.
 
@@ -895,15 +974,15 @@ Each question from Section 1 follows the same path from raw data to an answer:
 | **3. Which labels are best?** | Same model, five label settings, always tested on hand labels | Whether to spend effort on more labels or on better ones |
 | **4. How long was the land flooded?** | Count of water dates per pixel in Bihar | Where water stays longest, and when it rises and drains |
 | **Which part of the model helps?** | Full model against the model with one part removed | What to keep, and what to drop |
-| **Does it find flood water, or only rivers?** | Recall on permanent water and on other water, separately | Whether it is useful for floods. (Version 1: 99.8% and 89.0% in clear sky) |
+| **Does it find flood water, or only rivers?** | Recall on permanent water and on other water, separately | Whether it is useful for floods. (In clear sky: 99.4% and 89.7%) |
 
 **An example of turning a number into an insight**
 
 ```
-  NUMBER    At 50% cloud: SAR only 67.5, optical only 67.8, ours 76.4
+  NUMBER    At 50% realistic cloud: SAR only 67.3, optical only 67.0, ours 77.9
                |
-  CHECK     Bootstrap: ours beats SAR only by 8.9 points
-            (likely range 3.8 to 15.5, which does not include 0)
+  CHECK     Bootstrap: ours beats SAR only by 10.5 points
+            (likely range 5.7 to 17.5, which does not include 0)
                |
   MEANING   The difference is larger than the luck of which chips we tested
                |
@@ -940,9 +1019,11 @@ What the project can't do or can't prove, stated openly:
 
 | Limitation | Why it matters |
 |---|---|
-| Cross-attention has not beaten concatenation so far | We can't claim that attention is better, only that fusion is |
+| Cross-attention did not clearly beat concatenation | We can't claim that attention is better, only that fusion is |
+| Removing the gate didn't lower the score | We can't claim that the gate improves accuracy, only that it finds clouds |
 | Under full cloud we are only as good as radar | Fusion can't bring back information that isn't there |
 | The ablations and the `otsu` and `agree` settings use one seed | Small differences there may be luck |
+| Radar alone probably misses water in Bihar | The flooded areas and durations there are likely too low |
 | No ground truth in Bihar | The Bihar maps are a demonstration, not a measured result |
 | The permanent-water map marks very little of the Bihar area | So "seasonal flooding" there still includes some river channels |
 
