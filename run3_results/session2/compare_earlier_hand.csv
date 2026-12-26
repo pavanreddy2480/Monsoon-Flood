@@ -1,0 +1,16 @@
+a,b,condition,seeds,diff,low,high,low_events,high_events,p,p_holm
+Cross-attention (ours),SMAGNet (2026),clear 0%,2,5.985,2.592,10.66,2.698,10.339,0.0,0.006
+Cross-attention (ours),SMAGNet (2026),real 50%,2,5.819,1.148,11.635,1.372,10.337,0.004,0.028
+Cross-attention (ours),SMAGNet (2026),real 100%,2,3.843,-0.155,9.243,0.054,8.001,0.062,0.374
+Cross-attention (ours),SMAGNet with our inputs,clear 0%,2,2.494,-0.457,7.042,-0.35,7.317,0.199,0.682
+Cross-attention (ours),SMAGNet with our inputs,real 50%,2,2.341,-0.809,6.957,-0.893,7.344,0.228,0.682
+Cross-attention (ours),SMAGNet with our inputs,real 100%,2,0.942,-1.782,5.263,-2.108,5.379,0.689,0.689
+Cross-attention (ours),SegFormer-B2,clear 0%,2,2.245,-0.421,6.792,-0.729,6.908,0.139,0.682
+Cross-attention (ours),SegFormer-B2,real 50%,2,12.812,6.8,19.741,5.298,20.544,0.0,0.006
+Cross-attention (ours),SegFormer-B2,real 100%,2,69.292,58.268,78.021,58.488,76.909,0.0,0.006
+Cross-attention (ours),Prithvi-EO-2.0 300M,clear 0%,2,6.199,4.099,8.777,4.029,8.615,0.0,0.006
+Cross-attention (ours),Prithvi-EO-2.0 300M,real 50%,2,9.947,6.448,13.826,5.557,13.269,0.0,0.006
+Cross-attention (ours),Prithvi-EO-2.0 300M,real 100%,2,64.763,53.223,74.334,53.412,73.747,0.0,0.006
+Cross-attention (ours),"FCN-ResNet50, radar",clear 0%,2,17.901,10.676,27.305,11.292,25.507,0.0,0.006
+Cross-attention (ours),"FCN-ResNet50, radar",real 50%,2,9.287,4.755,15.393,5.119,13.108,0.0,0.006
+Cross-attention (ours),"FCN-ResNet50, radar",real 100%,2,1.571,-0.467,3.884,-0.524,2.827,0.136,0.682

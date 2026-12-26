@@ -1,0 +1,7 @@
+,seeds,clear 0%,blank 50%,blank 100%,real 50%,real 100%
+"Cross-attention (ours), no real clouds",2,78.5 ± 0.1,65.2 ± 0.1,50.7 ± 1.0,63.5 ± 0.2,50.6 ± 1.1
+"Cross-attention (ours), control",1,72.4,63.8,54.6,63.1,54.5
+"Cross-attention (ours), real clouds",1,70.4,63.3,55.8,62.9,55.8
+"Concatenation, real clouds",1,72.0,64.4,56.1,63.4,56.1
+"SMAGNet (2026), real clouds",1,63.4,56.2,50.6,55.3,50.8
+"SAR only, real clouds",1,55.3,55.3,55.3,55.3,55.3

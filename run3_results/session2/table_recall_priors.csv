@@ -1,0 +1,4 @@
+,"permanent, clear 0%","flood, clear 0%","permanent, real 50%","flood, real 50%","permanent, real 100%","flood, real 100%"
+Cross-attention (ours): self-training + hand,98.9,88.8,98.7,81.8,99.5,69.1
+Cross-attention (ours): self-training + hand + priors,99.2,89.2,99.3,81.7,99.7,67.9
+SAR only: self-training + hand + priors,99.8,68.8,99.8,68.8,99.8,68.8

@@ -1,0 +1,7 @@
+,seeds,All pixels,Under real cloud or shadow
+"Cross-attention (ours), hand labels only",3,81.8 ± 1.5,68.1 ± 4.8
+"Cross-attention (ours), control",1,86.5,81.1
+"Cross-attention (ours), real clouds",1,89.2,85.7
+"SAR only, hand labels only",3,80.4 ± 2.9,78.0 ± 3.9
+"SAR only, real clouds",1,85.2,84.8
+Otsu on VV,1,39.9,59.3

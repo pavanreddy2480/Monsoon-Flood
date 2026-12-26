@@ -1,0 +1,13 @@
+,seeds,All pixels,Under real cloud or shadow
+Cross-attention (ours),2,51.2 ± 0.3,36.2 ± 2.6
+Concatenation,2,50.9 ± 0.4,38.8 ± 0.6
+SMAGNet (2026),1,49.2,40.0
+Optical only,1,46.3,25.1
+SAR only,1,38.3,36.9
+"Cross-attention (ours), control",1,57.1,45.3
+"Cross-attention (ours), real clouds",1,57.7,49.6
+"Concatenation, real clouds",1,56.3,49.5
+"SMAGNet (2026), real clouds",1,52.9,47.9
+"SAR only, real clouds",1,49.8,45.7
+"Otsu on VV (IIT Roorkee, Patna)",1,46.1,44.1
+Tile Otsu + HAND (NRSC/ISRO),1,48.0,48.0

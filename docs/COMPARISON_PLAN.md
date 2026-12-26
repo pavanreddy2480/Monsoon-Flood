@@ -2,7 +2,7 @@
 
 This page explains which earlier studies we compare with, how the comparison is kept fair, and which claims the results can support in a paper. The experiments are in Sections 16 to 19 of [`monsoon_flood_mapping.ipynb`](../monsoon_flood_mapping.ipynb) (version 3).
 
-**Status: the first of four planned sessions is done.** Interim results are in [`run3_results`](../run3_results/README.md). They are partial, with one seed for every new model, and should not be cited yet.
+**Status: two of four planned sessions are done.** Interim results are in [`run3_results`](../run3_results/README.md). They are partial, with one or two seeds for most new models, and should not be cited yet.
 
 ## 1. Why published numbers are not enough
 
