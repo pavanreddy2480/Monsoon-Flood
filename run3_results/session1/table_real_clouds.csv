@@ -1,0 +1,3 @@
+,All pixels,Under real cloud or shadow
+Cross-attention (ours) (ft),80.7 ± 1.1,63.8 ± 5.8
+Cross-attention (ours) (stft),81.2,72.0

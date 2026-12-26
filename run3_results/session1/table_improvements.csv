@@ -1,0 +1,6 @@
+,seeds,clear 0%,blank 50%,blank 100%,real 50%,real 100%,India,Bolivia
+Cross-attention (ours): version 2,3,85.5 ± 0.4,77.9 ± 0.8,67.8 ± 1.6,77.2 ± 0.9,67.9 ± 1.7,91.4 ± 0.2,82.1 ± 1.3
+Cross-attention (ours): self-training labels only,1,86.6,80.2,71.1,79.6,71.2,91.3,82.8
+Cross-attention (ours): self-training + hand,1,86.5,80.1,69.8,79.2,69.6,91.4,81.2
+Cross-attention (ours): self-training + hand + priors,1,86.8,80.3,71.1,79.7,70.7,91.6,83.2
+SAR only: version 2,3,68.0 ± 1.3,68.0 ± 1.3,68.0 ± 1.3,68.0 ± 1.3,68.0 ± 1.3,71.3 ± 1.3,48.3 ± 12.1

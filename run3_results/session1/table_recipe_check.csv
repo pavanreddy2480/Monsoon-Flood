@@ -1,0 +1,4 @@
+,reported,measured here,"Bolivia, measured here"
+"U-Net, ResNet-34",84.0 (Li et al. 2023),–,–
+SegFormer-B2,"83.4 ± 0.3 (Remote Sensing 2026, 18, 3674)",–,–
+Prithvi-EO-2.0 300M,82.2 to 83.1 (depends on the decoder),–,–

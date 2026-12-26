@@ -7,15 +7,15 @@ New here? [`docs/PROJECT_EXPLAINED.md`](docs/PROJECT_EXPLAINED.md) explains the 
 ## Run on Kaggle
 1. Create a notebook with **File → Import Notebook** and upload `monsoon_flood_mapping.ipynb`.
 2. In **Settings**, choose **Accelerator: GPU T4 x2** and turn **Internet: On**.
-3. **Attach the output of the version 2 run** with **Add Input → Your Work**. Its 56 finished runs are reused, which saves about 8 hours. Without it, everything is trained again.
+3. **Attach the output of your earlier sessions** with **Add Input → Your Work**. The notebook looks for finished runs before anything else and stops at once if it finds none. To train everything from zero on purpose, set `START_FRESH = True` in Section 1.
 4. Optional: set `QUICK = True` in Section 1 and run all cells. This is a short check on a few chips; its scores mean nothing.
 5. Set `QUICK = False` and use **Save Version → Save & Run All**.
 6. If the summary at the end does not list all runs as finished, open a new session, attach the output of the last version, and run again. Finished runs are skipped, and most interrupted runs continue from their last checkpoint.
 
-**Time:** the new version 3 runs need an estimated 14 to 18 hours on two T4 GPUs, so plan **two sessions**. No new run starts after `TIME_BUDGET_H` (10 hours), so that the tables and figures are always made. With two GPUs, two models train at the same time.
+**Time:** after the first version 3 session, an estimated 15 to 18 hours of training remain, so plan **two more sessions**. No new run starts after `TIME_BUDGET_H` (10 hours), so that the tables and figures are always made. With two GPUs, two models train at the same time.
 
 ## Version 3: comparison with earlier work
-**Not run yet; there are no version 3 scores.** Version 3 rebuilds SMAGNet, SegFormer-B2, Prithvi-EO-2.0 and an FCN and trains them on the same chips as our model. It also tests on real clouds, tests on India without any Indian training chip, and adds self-training, a before-flood radar image and water history. The [comparison plan](docs/COMPARISON_PLAN.md) explains the design, the published results and which claims the results can support.
+**Partly run:** see the [interim results](run3_results/README.md), which are not final. Version 3 rebuilds SMAGNet, SegFormer-B2, Prithvi-EO-2.0 and an FCN and trains them on the same chips as our model. It also tests on real clouds, tests on India without any Indian training chip, and adds self-training, a before-flood radar image and water history. The [comparison plan](docs/COMPARISON_PLAN.md) explains the design, the published results and which claims the results can support.
 
 **Read the [project report (draft)](docs/REPORT.md)** for the method, results and limitations.
 

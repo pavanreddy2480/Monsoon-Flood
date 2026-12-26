@@ -1,0 +1,2 @@
+a,b,condition,seeds,diff,low,high,low_events,high_events,p,p_holm
+Cross-attention (ours) (stft),Cross-attention (ours) (ft),clear 0%,1,-0.406,-2.227,1.201,-8.553,3.001,0.651,0.651

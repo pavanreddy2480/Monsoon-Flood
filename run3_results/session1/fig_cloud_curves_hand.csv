@@ -1,0 +1,91 @@
+mode,region,model,cloud,IoU,seeds
+blank,all pixels,SAR only,0.0,68.79,3
+blank,all pixels,SAR only,25.0,68.79,3
+blank,all pixels,SAR only,50.0,68.79,3
+blank,all pixels,SAR only,75.0,68.79,3
+blank,all pixels,SAR only,100.0,68.79,3
+blank,all pixels,Optical only,0.0,81.94,3
+blank,all pixels,Optical only,25.0,75.22,3
+blank,all pixels,Optical only,50.0,66.48,3
+blank,all pixels,Optical only,75.0,54.93,3
+blank,all pixels,Optical only,100.0,10.65,3
+blank,all pixels,Early fusion,0.0,84.76,3
+blank,all pixels,Early fusion,25.0,80.96,3
+blank,all pixels,Early fusion,50.0,76.74,3
+blank,all pixels,Early fusion,75.0,71.79,3
+blank,all pixels,Early fusion,100.0,66.82,3
+blank,all pixels,Concatenation,0.0,85.3,3
+blank,all pixels,Concatenation,25.0,81.67,3
+blank,all pixels,Concatenation,50.0,77.14,3
+blank,all pixels,Concatenation,75.0,72.69,3
+blank,all pixels,Concatenation,100.0,67.91,3
+blank,all pixels,Cross-attention (ours),0.0,85.57,3
+blank,all pixels,Cross-attention (ours),25.0,81.67,3
+blank,all pixels,Cross-attention (ours),50.0,77.78,3
+blank,all pixels,Cross-attention (ours),75.0,73.71,3
+blank,all pixels,Cross-attention (ours),100.0,68.81,3
+blank,under cloud,SAR only,25.0,70.48,3
+blank,under cloud,SAR only,50.0,69.87,3
+blank,under cloud,SAR only,75.0,68.85,3
+blank,under cloud,SAR only,100.0,68.83,3
+blank,under cloud,Optical only,25.0,62.04,3
+blank,under cloud,Optical only,50.0,56.29,3
+blank,under cloud,Optical only,75.0,49.38,3
+blank,under cloud,Optical only,100.0,10.59,3
+blank,under cloud,Early fusion,25.0,73.34,3
+blank,under cloud,Early fusion,50.0,71.36,3
+blank,under cloud,Early fusion,75.0,69.03,3
+blank,under cloud,Early fusion,100.0,67.41,3
+blank,under cloud,Concatenation,25.0,73.23,3
+blank,under cloud,Concatenation,50.0,70.44,3
+blank,under cloud,Concatenation,75.0,68.78,3
+blank,under cloud,Concatenation,100.0,67.34,3
+blank,under cloud,Cross-attention (ours),25.0,73.1,3
+blank,under cloud,Cross-attention (ours),50.0,71.7,3
+blank,under cloud,Cross-attention (ours),75.0,70.25,3
+blank,under cloud,Cross-attention (ours),100.0,68.26,3
+real,all pixels,SAR only,0.0,68.79,3
+real,all pixels,SAR only,25.0,68.79,3
+real,all pixels,SAR only,50.0,68.79,3
+real,all pixels,SAR only,75.0,68.79,3
+real,all pixels,SAR only,100.0,68.79,3
+real,all pixels,Optical only,0.0,81.94,3
+real,all pixels,Optical only,25.0,73.61,3
+real,all pixels,Optical only,50.0,65.43,3
+real,all pixels,Optical only,75.0,52.6,3
+real,all pixels,Optical only,100.0,1.57,3
+real,all pixels,Early fusion,0.0,84.76,3
+real,all pixels,Early fusion,25.0,81.17,3
+real,all pixels,Early fusion,50.0,77.4,3
+real,all pixels,Early fusion,75.0,72.42,3
+real,all pixels,Early fusion,100.0,68.25,3
+real,all pixels,Concatenation,0.0,85.3,3
+real,all pixels,Concatenation,25.0,80.8,3
+real,all pixels,Concatenation,50.0,76.07,3
+real,all pixels,Concatenation,75.0,71.69,3
+real,all pixels,Concatenation,100.0,67.78,3
+real,all pixels,Cross-attention (ours),0.0,85.57,3
+real,all pixels,Cross-attention (ours),25.0,81.15,3
+real,all pixels,Cross-attention (ours),50.0,77.11,3
+real,all pixels,Cross-attention (ours),75.0,73.19,3
+real,all pixels,Cross-attention (ours),100.0,69.23,3
+real,under cloud,SAR only,25.0,70.48,3
+real,under cloud,SAR only,50.0,69.87,3
+real,under cloud,SAR only,75.0,68.85,3
+real,under cloud,SAR only,100.0,68.83,3
+real,under cloud,Optical only,25.0,59.27,3
+real,under cloud,Optical only,50.0,55.25,3
+real,under cloud,Optical only,75.0,46.47,3
+real,under cloud,Optical only,100.0,1.09,3
+real,under cloud,Early fusion,25.0,75.06,3
+real,under cloud,Early fusion,50.0,73.22,3
+real,under cloud,Early fusion,75.0,70.34,3
+real,under cloud,Early fusion,100.0,68.86,3
+real,under cloud,Concatenation,25.0,72.0,3
+real,under cloud,Concatenation,50.0,69.7,3
+real,under cloud,Concatenation,75.0,68.15,3
+real,under cloud,Concatenation,100.0,67.21,3
+real,under cloud,Cross-attention (ours),25.0,72.73,3
+real,under cloud,Cross-attention (ours),50.0,71.29,3
+real,under cloud,Cross-attention (ours),75.0,70.14,3
+real,under cloud,Cross-attention (ours),100.0,68.69,3

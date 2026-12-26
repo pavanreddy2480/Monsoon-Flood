@@ -2,7 +2,7 @@
 
 This page explains which earlier studies we compare with, how the comparison is kept fair, and which claims the results can support in a paper. The experiments are in Sections 16 to 19 of [`monsoon_flood_mapping.ipynb`](../monsoon_flood_mapping.ipynb) (version 3).
 
-**Status: the version 3 models have not been trained yet.** The only new scores on this page are for the Indian threshold methods (Section 3D), which need no training.
+**Status: the first of three planned sessions is done.** Interim results are in [`run3_results`](../run3_results/README.md). They are partial, with one seed for every new model, and should not be cited yet.
 
 ## 1. Why published numbers are not enough
 
@@ -67,7 +67,7 @@ Each study uses its own area and reference, so the numbers cannot be ranked. Ove
 
 ### A. Earlier methods, rebuilt (Section 16)
 
-SMAGNet, SegFormer-B2, Prithvi-EO-2.0 300M and FCN-ResNet50 are trained on the same 252 hand-labelled chips as our model, with three seeds each. SMAGNet is also trained with our self-training labels.
+SMAGNet, SegFormer-B2, Prithvi-EO-2.0 300M and FCN-ResNet50 are trained on the same 252 hand-labelled chips as our model, with three seeds each. SMAGNet is also trained with all our input channels, and with our self-training labels, so that a difference can be traced to the design, the inputs or the labels.
 
 First, a check: a U-Net, SegFormer and Prithvi are trained with the recipe of the optical papers (six raw bands, no synthetic cloud). If our values are close to the published ones, our scoring is sound. If not, we must find the reason before we compare anything.
 

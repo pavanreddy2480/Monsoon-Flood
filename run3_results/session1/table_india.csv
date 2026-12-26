@@ -1,0 +1,5 @@
+,seeds,clear 0%,blank 50%,blank 100%,real 50%,real 100%
+Cross-attention (ours),1,78.6,65.2,51.4,63.6,51.4
+"Otsu on VV (IIT Roorkee, Patna)",1,51.6,51.6,51.6,51.6,51.6
+Tile Otsu + HAND (NRSC/ISRO),1,54.2,54.2,54.2,54.2,54.2
+Otsu VV and VH + change (Kosi),1,40.7,40.7,40.7,40.7,40.7

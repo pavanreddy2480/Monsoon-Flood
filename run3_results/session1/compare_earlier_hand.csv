@@ -1,0 +1,13 @@
+a,b,condition,seeds,diff,low,high,low_events,high_events,p,p_holm
+Cross-attention (ours),SMAGNet (2026),clear 0%,1,7.051,3.39,11.893,3.466,11.685,0.0,0.005
+Cross-attention (ours),SMAGNet (2026),real 50%,1,5.843,1.524,11.25,1.192,10.215,0.003,0.013
+Cross-attention (ours),SMAGNet (2026),real 100%,1,4.099,0.354,9.226,0.43,8.633,0.028,0.057
+Cross-attention (ours),SegFormer-B2,clear 0%,1,2.812,-0.28,7.396,-0.717,7.789,0.088,0.088
+Cross-attention (ours),SegFormer-B2,real 50%,1,12.475,6.389,19.547,4.837,20.188,0.0,0.005
+Cross-attention (ours),SegFormer-B2,real 100%,1,69.488,58.341,78.297,59.035,77.472,0.0,0.005
+Cross-attention (ours),Prithvi-EO-2.0 300M,clear 0%,1,6.424,4.353,9.038,4.669,8.955,0.0,0.005
+Cross-attention (ours),Prithvi-EO-2.0 300M,real 50%,1,10.215,6.913,14.159,6.639,13.557,0.0,0.005
+Cross-attention (ours),Prithvi-EO-2.0 300M,real 100%,1,67.538,56.06,76.754,56.392,76.096,0.0,0.005
+Cross-attention (ours),"FCN-ResNet50, radar",clear 0%,1,19.293,11.196,29.957,11.704,27.965,0.0,0.005
+Cross-attention (ours),"FCN-ResNet50, radar",real 50%,1,10.097,5.161,16.683,5.03,14.517,0.0,0.005
+Cross-attention (ours),"FCN-ResNet50, radar",real 100%,1,2.627,0.445,5.33,0.225,4.456,0.016,0.047
