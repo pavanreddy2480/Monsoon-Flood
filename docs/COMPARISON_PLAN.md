@@ -2,7 +2,7 @@
 
 This page explains which earlier studies we compare with, how the comparison is kept fair, and which claims the results can support in a paper. The experiments are in Sections 16 to 19 of [`monsoon_flood_mapping.ipynb`](../monsoon_flood_mapping.ipynb) (version 3).
 
-**Status: the first of three planned sessions is done.** Interim results are in [`run3_results`](../run3_results/README.md). They are partial, with one seed for every new model, and should not be cited yet.
+**Status: the first of four planned sessions is done.** Interim results are in [`run3_results`](../run3_results/README.md). They are partial, with one seed for every new model, and should not be cited yet.
 
 ## 1. Why published numbers are not enough
 
@@ -83,6 +83,11 @@ Models with inputs 2 and 3 get more information than the earlier methods. They a
 
 - Ours and SMAGNet trained on 60 % of the chips and tested on 20 %, with the published cloud test. The authors' split is not published, so ours follows the same rule with a different random draw.
 - **Real clouds:** models trained on Sen1Floods11 are tested on events that they have never seen, with labelled real clouds.
+- **Training under real clouds:** half of every batch comes from C2S-MS chips with real clouds.
+  - *Independent test:* trained on floods that Sen1Floods11 also contains, tested on 7 other floods (455 chips).
+  - *India test:* trained on 577 chips of all floods except India, tested on the 68 Indian chips.
+  - *Control:* the same chips, but the area under real cloud is left out of the training. Only a gain over this control shows that the clouds help. A gain over the older models could also come from the additional places or from the radar-based labels.
+  - *Honest limit:* this experiment was added after we saw the weak Indian result under real cloud, so the paper must say that, and rest the claim on the independent test. Most of the water under cloud in that test lies in one Australian flood, so results are also given per flood.
 
 ### D. India (Section 19)
 

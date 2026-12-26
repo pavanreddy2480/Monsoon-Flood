@@ -23,7 +23,7 @@ Water IoU in %. "Realistic cloud" is opaque synthetic cloud that the model is no
 | India, no Indian chip in training, 68 chips | Clear | 50 % realistic cloud | 100 % realistic cloud | Real monsoon clouds, all pixels | Real monsoon clouds, only under cloud |
 |---|---:|---:|---:|---:|---:|
 | Cross-attention (ours), 1 seed | 78.6 | 63.6 | 51.4 | 50.9 | **34.4** |
-| Tile Otsu + HAND (NRSC/ISRO style) | 54.2 | 54.2 | 54.2 | not computed | not computed |
+| Tile Otsu + HAND (NRSC/ISRO style) | 54.2 | 54.2 | 54.2 | 48.0 | **48.0** |
 | Otsu on VV (IIT Roorkee style) | 51.6 | 51.6 | 51.6 | 46.1 | **44.1** |
 
 The real-cloud columns use the C2S-MS radar labels and the others use the Sen1Floods11 hand labels, so the two groups of columns cannot be compared with each other. The Otsu values for real clouds were computed separately after the session, with the code that is now in the notebook.
@@ -33,6 +33,6 @@ The real-cloud columns use the C2S-MS radar labels and the others use the Sen1Fl
 - **SMAGNet does not get the same inputs.** Its published design uses VV, VH and four optical bands, without short-wave infrared or terrain. The gap may come partly from the inputs. The next session adds SMAGNet with all our inputs.
 - **Prithvi scores below its published 82.2 to 83.1 %** in clear sky. Our training recipe, input band and decoder differ from the authors'. The recipe check with clear images only has not run yet.
 - **Clear-sky claims against optical-only methods must wait** for that check, because model selection here also counts cloudy images.
-- **Under real Indian clouds our model is worse than a simple radar threshold.** The synthetic clouds do not prepare it well enough for real ones.
+- **Under real Indian clouds our model is worse than both radar rules.** One possible reason is that the synthetic clouds do not prepare it well enough for real ones. The next session tests this by training under real clouds from other floods, with a control.
 - The improvements from version 3 are not yet larger than chance after correction for multiple comparisons.
 - A repeated run with the same seed can differ by up to about 3.5 points, because GPU training is not exactly repeatable.

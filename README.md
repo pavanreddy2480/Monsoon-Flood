@@ -12,7 +12,7 @@ New here? [`docs/PROJECT_EXPLAINED.md`](docs/PROJECT_EXPLAINED.md) explains the 
 5. Set `QUICK = False` and use **Save Version → Save & Run All**.
 6. If the summary at the end does not list all runs as finished, open a new session, attach the output of the last version, and run again. Finished runs are skipped, and most interrupted runs continue from their last checkpoint.
 
-**Time:** after the first version 3 session, an estimated 15 to 18 hours of training remain, so plan **two more sessions**. No new run starts after `TIME_BUDGET_H` (10 hours), so that the tables and figures are always made. With two GPUs, two models train at the same time.
+**Time:** after the first version 3 session, an estimated 20 to 23 hours of training remain, so plan **three more sessions** (the last one is short). Attach the output of all earlier sessions each time. No new run starts after `TIME_BUDGET_H` (10 hours), so that the tables and figures are always made. With two GPUs, two models train at the same time.
 
 ## Version 3: comparison with earlier work
 **Partly run:** see the [interim results](run3_results/README.md), which are not final. Version 3 rebuilds SMAGNet, SegFormer-B2, Prithvi-EO-2.0 and an FCN and trains them on the same chips as our model. It also tests on real clouds, tests on India without any Indian training chip, and adds self-training, a before-flood radar image and water history. The [comparison plan](docs/COMPARISON_PLAN.md) explains the design, the published results and which claims the results can support.
