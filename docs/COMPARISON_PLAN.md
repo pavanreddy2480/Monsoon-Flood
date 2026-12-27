@@ -36,7 +36,7 @@ We compare in three ways:
 | Fusion network | Radar, DEM, permanent water | 69.5 | – | [5] |
 | TerraMind-B + GL-FCR | Radar | 68.8 | 69.9 | [4] |
 
-**Our version 2 for reference:** cross-attention 85.9 ± 0.7 and concatenation 86.2 ± 0.2 on the test split. Cross-attention scores 82.3 ± 0.5 on Bolivia. Our models use radar and optical input, about 4,160 weakly labelled chips in addition to the hand labels, and test-time averaging over four flips. Most methods in the table use less, so a higher score is not proof of a better design.
+**Ours for reference (final results):** cross-attention 85.5 ± 0.4 and concatenation 85.9 ± 1.4 on the test split with the same label setting as before, and 86.7 ± 0.1 and 86.6 ± 0.3 with self-training. Cross-attention scores 82.1 ± 1.3 on Bolivia (80.7 ± 1.2 with self-training). Our models use radar and optical input, about 4,160 weakly labelled chips in addition to the hand labels, and test-time averaging over four flips. Most methods in the table use less, so a higher score is not proof of a better design.
 
 ### Missing optical data: SMAGNet, the closest earlier method
 
@@ -69,7 +69,7 @@ Each study uses its own area and reference, so the numbers cannot be ranked. Ove
 
 SMAGNet, SegFormer-B2, Prithvi-EO-2.0 300M and FCN-ResNet50 are trained on the same 252 hand-labelled chips as our model, with three seeds each. SMAGNet is also trained with all our input channels, and with our self-training labels, so that a difference can be traced to the design, the inputs or the labels.
 
-First, a check: a U-Net, SegFormer and Prithvi are trained with the recipe of the optical papers (six raw bands, no synthetic cloud). If our values are close to the published ones, our scoring is sound. If not, we must find the reason before we compare anything.
+First, a check: a U-Net, SegFormer and Prithvi are trained with the recipe of the optical papers (six raw bands, no synthetic cloud). **Outcome:** U-Net 86.2 (published 84.0), SegFormer 85.2 (83.4) and Prithvi 79.9 (82.2 to 83.1). Scores measured here must therefore not be ranked against published ones, and our Prithvi is weaker than the authors' own.
 
 ### B. Improvements (Section 17)
 
@@ -95,7 +95,9 @@ Models with inputs 2 and 3 get more information than the earlier methods. They a
 - The same flood is scored again with its **real monsoon clouds**, using the C2S-MS labels.
 - The threshold methods of three Indian studies are applied to the same images.
 
-**First result: the threshold methods on the real data.** Water IoU (%) against the hand labels:
+**Final result.** Trained with real clouds from other floods, our model scores 57.6 ± 0.1 on the Indian chips with real monsoon clouds, against 48.0 for the NRSC-style rule. Only under the clouds it is 49.1 ± 0.4 against 48.0, which is level.
+
+**Before that: the threshold methods on the hand labels.** Water IoU (%) against the hand labels:
 
 | Method | All 68 Indian chips | The 14 official test chips |
 |---|---:|---:|
@@ -130,7 +132,7 @@ Models with inputs 2 and 3 get more information than the earlier methods. They a
 | Self-training or before-flood radar helps | **Not shown** (three seeds, intervals include zero) |
 | Cross-attention beats concatenation | **Not supported.** Do not claim it |
 
-If our model only ties with SMAGNet or Prithvi, the paper can still make a sound contribution: a controlled comparison under synthetic and real cloud, an event unseen in training in India, and evidence that training with clouds matters more than the fusion block.
+Our design ties with concatenation and is not clearly better than SMAGNet with equal inputs. The contribution of the paper is therefore the controlled comparison under synthetic and real cloud, the test on an Indian flood kept out of training, and the evidence that training data matters more than the fusion block.
 
 ## 6. The main gap: a second Indian flood
 
