@@ -2,7 +2,11 @@
 
 This document explains the whole project from the problem to the results. Each section starts with a simple idea and then gives the real details. You don't need to know anything about satellites or AI to follow it.
 
-> **The result in one line:** using both satellites together is about 10 points better than using either one alone when half of the sky is cloudy, but our cross-attention is not clearly better than a simpler way of joining them. See [Section 12](#12-what-we-have-found).
+> **The main results**
+>
+> - **Use both satellites.** When half of the image is cloudy, using both is about 10 points better than using either one alone ([Section 12](#12-what-we-have-found)).
+> - **Train on many floods and real clouds.** On 7 new floods, this raised the score under real cloud from 68.1 to 85.6 ([Section 13](#13-harder-tests-real-clouds-new-floods-and-earlier-methods)).
+> - **The network design matters much less.** Our cross-attention ties with a simpler way of joining the two images.
 
 **Contents**
 
@@ -18,10 +22,11 @@ This document explains the whole project from the problem to the results. Each s
 10. [How the model learns](#10-how-the-model-learns)
 11. [How we check the model](#11-how-we-check-the-model)
 12. [What we have found](#12-what-we-have-found)
-13. [Using it on a real monsoon in Bihar](#13-using-it-on-a-real-monsoon-in-bihar)
-14. [How we get insights from the data](#14-how-we-get-insights-from-the-data)
-15. [Limitations](#15-limitations)
-16. [Small dictionary](#16-small-dictionary)
+13. [Harder tests: real clouds, new floods and earlier methods](#13-harder-tests-real-clouds-new-floods-and-earlier-methods)
+14. [Using it on a real monsoon in Bihar](#14-using-it-on-a-real-monsoon-in-bihar)
+15. [How we get insights from the data](#15-how-we-get-insights-from-the-data)
+16. [Limitations](#16-limitations)
+17. [Small dictionary](#17-small-dictionary)
 
 ---
 
@@ -56,6 +61,8 @@ We want to answer four questions:
 | 2 | What happens to the accuracy as clouds cover 0%, 25%, 50%, 75% and 100% of the image? |
 | 3 | Which kind of training label teaches the model best? |
 | 4 | Can we use the model to map how long land stayed flooded in a real Indian monsoon? |
+
+The first results raised three more questions, about real clouds, new Indian floods and earlier methods. [Section 13](#13-harder-tests-real-clouds-new-floods-and-earlier-methods) answers those.
 
 ---
 
@@ -228,6 +235,36 @@ Two safety rules stop the model from "cheating":
 1. **Bolivia is a surprise test.** The model never sees Bolivia in training. That's why we drop its 224 weak chips (4,384 - 224 = 4,160).
 2. **No overlap.** The code drops any weak chip that covers the same ground as a validation, test or Bolivia chip. We checked the map positions of all chips, and there is no such overlap.
 
+### 4.6 A second dataset with real clouds: C2S-MS Floods
+
+**Simple idea:** the first album has almost no clouds in the parts we can score. This second album has real clouds, and somebody has marked where they are.
+
+```
+   C2S-MS Floods: 900 chips, 18 floods
+                  |
+       +----------+-----------+
+       v                      v
+   11 floods              7 floods
+   also in the            completely new
+   first dataset          (455 chips)
+       |                      |
+       v                      v
+   can be used            used only
+   for training           for TESTING
+```
+
+| What it has | Why we need it |
+|---|---|
+| Radar and optical images of the same place | Same kind of input as the first dataset |
+| A **cloud label**: where the real clouds and their shadows are | We can score only the cloudy parts |
+| A **water label drawn on the radar image** | Radar sees through cloud, so we know where the water is *under* the cloud |
+
+Here is one of its chips from Assam. Clouds and shadows cover about 60% of it:
+
+![A real cloudy chip: optical image, cloud label, radar image and water label](images/real_cloud_chip.png)
+
+The optical image is mostly hidden, but the river is still easy to see in the radar image. We use this dataset in [Section 13](#13-harder-tests-real-clouds-new-floods-and-earlier-methods).
+
 ---
 
 ## 5. A real sample, down to the numbers
@@ -380,7 +417,7 @@ Now 0 means "average", and a large positive or negative number means "unusual". 
 
 ### 7.1 Why we need them
 
-There's a catch in the data. When people drew the hand labels, they could only draw where the optical image was clear. So **every pixel we can score is a clear one**, and we can't measure how the model does under real cloud.
+There's a catch in the data. When people drew the hand labels, they could only draw where the optical image was clear. So **every pixel we can score in this dataset is a clear one**, and we can't use it to measure how the model does under real cloud. (Later we add a second dataset with real clouds, see [Section 13](#13-harder-tests-real-clouds-new-floods-and-earlier-methods).)
 
 **Simple idea:** if you want to know whether someone can walk through their room in the dark, you turn the lights off yourself. You already know where the furniture is. We already know where the water is, so we cover the picture ourselves and see whether the model still finds it.
 
@@ -424,7 +461,7 @@ This is the whole reason for the project, in one pixel.
 
 In version 1, the realistic clouds were not fully solid. They let 3% of the ground show through, like thin curtains. The models learned to peek: the optical-only model scored 69% under "full" cloud, where it should see nothing.
 
-In version 2 the clouds are fully solid, and the optical-only model drops to 4.9% under full cloud, as it should. All scores in this document are from version 2. The notebook also runs a **leak check**: it puts the same cloud over two different places and stops with an error if the covered pixels are not identical.
+In version 2 the clouds are fully solid, and the optical-only model drops to 4.9% under full cloud, as it should. The old scores are not used anywhere in this document. The notebook also runs a **leak check**: it puts the same cloud over two different places and stops with an error if the covered pixels are not identical.
 
 ---
 
@@ -688,7 +725,7 @@ There's a fairness trap here. The radar robot's labels come from radar, so they 
 | Weight averaging (EMA) | 0.998 | Keeps a smooth average of the model, which is steadier than the latest version |
 | Seeds | 3 for the main settings | Train three times from different random starts, to see how much is luck |
 
-**The full plan has 56 training runs:**
+**The main plan has 56 training runs.** Version 3 adds more, for the tests in [Section 13](#13-harder-tests-real-clouds-new-floods-and-earlier-methods):
 
 ```
    5 models x 3 label settings (hand, s2, ft) x 3 seeds   = 45
@@ -757,6 +794,8 @@ The model gives a probability such as 0.7. We need a cut-off to turn it into "wa
 ## 12. What we have found
 
 > These are the results of the full **version 2** run on Kaggle: all 56 training runs finished. Every table and figure is in [`run2_results/`](../run2_results).
+>
+> In version 3, these models were trained again. The scores moved a little, as they do with every training: ours scored 85.5 in clear sky instead of 85.9. Optical only moved most, from 85.5 to 83.2. The main conclusions stayed the same.
 
 ### 12.1 The main scores
 
@@ -848,7 +887,7 @@ Water IoU of our model in clear sky, first seed only:
 - Over 3 seeds, the 252 hand-labelled chips alone give 85.7, and thousands of `s2` chips alone give 83.2. **A few good labels beat many rough ones.** Using both gives 85.9, which is about the same as hand labels alone.
 
 **Question 4: does it work for India?**
-Our model scores **91.3** on the 14 Indian test chips, one of its better results. The Bihar maps show a believable flood season but probably miss some water ([Section 13](#13-using-it-on-a-real-monsoon-in-bihar)).
+Our model scores **91.3** on the 14 Indian test chips, one of its better results. The Bihar maps show a believable flood season but probably miss some water ([Section 14](#14-using-it-on-a-real-monsoon-in-bihar)).
 
 ### 12.4 Which parts of the model matter?
 
@@ -869,6 +908,8 @@ We removed one part at a time (hand labels, one seed):
 
 Differences of a point or two may be luck, because these tests used one seed.
 
+**We repeated these tests in version 3.** Pretend clouds mattered most again: without them, the score at 50% cloud fell from 77.0 to 49.5. The other parts again made only small differences there. One hint appeared in both runs: on Bolivia, the place the model never saw, the added clues seem to help (82.2 with them and 73.6 without them in version 3).
+
 ### 12.5 Other useful findings
 
 - **AI helps.** In clear sky the simple water-index rule scores 64.5 and the radar threshold rule scores 54.6. Our model scores 85.9.
@@ -878,7 +919,162 @@ Differences of a point or two may be luck, because these tests used one seed.
 
 ---
 
-## 13. Using it on a real monsoon in Bihar
+## 13. Harder tests: real clouds, new floods and earlier methods
+
+> These results come from **version 3** of the notebook: all 179 training runs are finished. Each score is the average of 3 seeds unless a note says otherwise. Details: [run3_results/README.md](../run3_results/README.md).
+
+Section 12 left three questions open:
+
+| # | Question | Why it matters |
+|---|---|---|
+| 5 | Does the model work under **real** clouds, on floods it has never seen? | Pretend clouds are only practice |
+| 6 | Does it work in **India** if it has never seen an Indian image? | That's what happens when a new flood comes |
+| 7 | Is it better than **earlier methods** when everybody gets the same data? | Without a fair race, "ours is better" means little |
+
+### 13.1 The idea: practise with real clouds
+
+**Simple idea:** you can practise driving in a simulator, but one day you have to practise in real rain. Our pretend clouds were the simulator. Now we also train with real clouds from the second dataset ([Section 4.6](#46-a-second-dataset-with-real-clouds-c2s-ms-floods)).
+
+```
+   One training batch
+
+   |============ half ============|============ half ============|
+     hand-labelled chips            chips with REAL clouds
+     (clear, some with              (water under the cloud is
+     pretend clouds)                known from the radar image)
+```
+
+**How do we know that the clouds help, and not just the extra pictures?** We train a twin model, called the **control**. It sees the same extra pictures, but the cloudy areas are left out of its lessons.
+
+```
+   Model A  (before)        hand labels only
+   Model B  (control)       hand labels + extra floods, cloudy areas left out
+   Model C  (real clouds)   hand labels + extra floods, cloudy areas included
+
+   B - A  =  help from the extra floods and their radar-based labels
+   C - B  =  help from the real clouds themselves
+```
+
+### 13.2 Question 5: seven new floods
+
+We tested on 455 chips from 7 floods that no model saw in training. Water IoU (%):
+
+| Model | Whole image | Only under real cloud |
+|---|---:|---:|
+| A. Ours, hand labels only | 81.8 | 68.1 |
+| B. Ours, control | 87.5 | 82.3 |
+| **C. Ours, with real clouds** | **88.7** | **85.6** |
+| Concatenation, with real clouds | 88.7 | 85.5 |
+| SMAGNet, with real clouds | 87.6 | 86.2 |
+| Radar only, with real clouds | 85.0 | 84.4 |
+| Simple radar threshold (Otsu) | 39.9 | 59.3 |
+
+```
+  Under real cloud    (each # is about 2.5 points)
+
+    A. hand labels only   ###########################          68.1
+    B. control            #################################    82.3   +14.2 from extra floods
+    C. with real clouds   ##################################   85.6   + 3.3 from the clouds
+```
+
+**What this says**
+
+- **The new training helps a lot:** +17.5 points under real cloud (likely range 11.5 to 24.7).
+- **Most of the gain comes from seeing more floods,** with labels drawn on radar images. The real clouds add 3.3 points (likely range 1.6 to 5.4). That is a small but real gain.
+- **The network design hardly matters here.** Ours, concatenation and SMAGNet are about level.
+- **Under the cloud itself, fusion isn't clearly better than radar only** (+1.2). Over the whole image it is (+3.7).
+- It doesn't help everywhere. Six of the seven floods have some water under cloud, and most of that water is in a single Australian flood. Learning under real clouds helped in five of the six and hurt in one (Congo, 64.8 against 81.0).
+
+### 13.3 Question 6: India, with no Indian image in training
+
+All 68 chips show the Assam flood of 12 August 2016. We compare with simple rules used in Indian flood studies. The strongest one is written after the method of NRSC/ISRO: find dark radar areas in each tile, then remove places that are too high above the nearest river.
+
+| Model | Real monsoon clouds, whole image | Only under real cloud | Clear sky |
+|---|---:|---:|---:|
+| Ours, no real clouds in training | 51.1 | 36.4 | **78.8** |
+| Ours, control | 56.5 | 44.0 | 71.7 |
+| **Ours, with real clouds** | **57.6** | **49.1** | 70.2 |
+| Concatenation, with real clouds | 55.5 | 47.9 | 71.4 |
+| SMAGNet, with real clouds | 52.7 | 46.6 | 63.4 |
+| NRSC/ISRO-style rule | 48.0 | 48.0 | 54.2 |
+| Otsu rule on VV (IIT Roorkee style) | 46.1 | 44.1 | 51.6 |
+
+(The clear-sky column uses labels drawn by hand on clear images, and the other two use labels drawn on radar. Don't compare numbers across them.)
+
+- **Over the whole image we beat the NRSC/ISRO-style rule** by 9.6 points (likely range 3.3 to 16.1).
+- **Under the clouds alone we only match it:** 49.1 against 48.0.
+- **There is a price:** in clear sky, the model trained with real clouds seems to score lower than before (70.2 against 78.8). Most of that drop also appears in the control.
+- **Two honest warnings.** This is one flood only. And we had the idea of real-cloud training *after* seeing a weak first result on these chips, so this is not a surprise test. The seven new floods in 13.2 are the fair one.
+
+These scores are much lower than the 91.3 in [Section 12.3](#123-answers-to-our-four-questions). There, Indian chips were part of the training and only 14 easier chips were tested.
+
+### 13.4 Question 7: a fair race against earlier methods
+
+**Simple idea:** you can't say who runs faster if one runner starts closer to the finish. Published scores come from different inputs, labels and training. So we rebuilt the earlier methods in our notebook and gave them the same 252 hand-labelled chips, the same clouds and the same scoring.
+
+| Method | What it is | What it sees |
+|---|---|---|
+| **SMAGNet** (2026) | The closest earlier idea: joins radar and optical with gates, for missing optical data | Radar + 4 optical bands |
+| **SMAGNet, our inputs** | The same network, with everything our model gets | Radar + optical + terrain |
+| **SegFormer-B2** | A strong modern image network | Optical |
+| **Prithvi-EO-2.0** | A large model from IBM and NASA, pre-trained on satellite images | Optical |
+| **FCN** | The older kind of network used in the dataset's first paper | Radar |
+
+Water IoU (%) on the 90 test chips:
+
+| Model | Clear | 50% realistic cloud | 100% realistic cloud |
+|---|---:|---:|---:|
+| **Cross-attention (ours)** | 85.6 | **77.1** | **69.2** |
+| Concatenation (ours) | 85.3 | 76.1 | 67.8 |
+| SMAGNet, our inputs | 83.2 | 74.7 | 68.4 |
+| SMAGNet, published inputs | 79.8 | 71.2 | 65.4 |
+| SegFormer-B2 | 83.2 | 64.4 | 0.0 |
+| Prithvi-EO-2.0 | 78.7 | 67.1 | 3.7 |
+| FCN (radar) | 67.4 | 67.4 | 67.4 |
+| Optical U-Net trained only on clear images | **86.2** | | |
+
+**Who wins?**
+
+```
+   HALF CLOUDY    ours beats SegFormer, Prithvi, FCN and SMAGNet as published   -> clear win
+                  ours against SMAGNet with our inputs: +2.4                    -> can't tell
+
+   CLEAR SKY      ours against an optical U-Net: -0.6                           -> about level
+```
+
+- **Fusion is for cloudy days.** In clear sky, a plain optical U-Net is as good as ours or slightly better.
+- **SMAGNet with equal inputs is not clearly behind us.** Much of the gap to the published version comes from what the network sees, not from how it is built.
+- **We can't claim to beat Prithvi in clear sky.** When trained on clear images only, our copy scores 79.9 (1 seed), below its published 82 to 83. Our copy is probably not as good as the authors' own.
+
+### 13.5 Other ideas we tried
+
+| Idea | Simple meaning | Result |
+|---|---|---|
+| **Self-training** | Our own model labels the 4,160 weak chips again, and a new model learns from those labels | +1.2 to +2.2 points. Could be luck |
+| **Before-flood radar and water history** | Show the model what the place looked like before | No clear gain for our fusion model |
+| **SMAGNet's home ground** | Train and test on the second dataset | Ours 81.2, SMAGNet 80.0. Not a clear difference |
+| **Self-training, tested on the 7 new floods** | The same idea, without real clouds in training | Whole image: SMAGNet 83.6, ours 81.1. **Here SMAGNet is better** |
+
+### 13.6 What we can and can't say
+
+| Claim | Can we say it? |
+|---|---|
+| Using both satellites beats using either one alone under partial cloud | **Yes** |
+| Training on more floods, with their real clouds, makes the model much better on new floods | **Yes** |
+| It beats the NRSC/ISRO-style rule on an Indian flood it never saw | **Yes, over the whole image, for one flood** |
+| It beats SegFormer and Prithvi under cloud | **Yes** |
+| Our network design is better than concatenation or SMAGNet | **No.** The winner changes with the test |
+| Self-training or before-flood radar helps | **Not shown** |
+| Our model is the best in clear sky | **No** |
+| Joining radar and optical with gates is a new idea | **No.** SMAGNet did it first |
+
+**So the main lesson of the project is about training, not about the network:** show the model many floods and many clouds, and it copes better with new ones.
+
+The full reasoning and the published scores are in [COMPARISON_PLAN.md](COMPARISON_PLAN.md).
+
+---
+
+## 14. Using it on a real monsoon in Bihar
 
 **Simple idea:** take a picture of the same place every 12 days or so during the rainy season. For each spot, count how often it was under water.
 
@@ -915,32 +1111,34 @@ This number is called the **hydroperiod**: the share of observed dates on which 
   Take away permanent water (JRC map)   --->  SEASONAL FLOODING MAP
 ```
 
-**Why radar only here?** In version 1 we used optical images on dates when they were clear. The mapped water area then jumped with the *weather*. On 7 September 2021, the same model mapped 187 km² with optical and 125 km² without it. Using the same input on every date makes the dates comparable. For dates with a clear optical image, version 2 also makes a map with both satellites, as a cross-check.
+**Why radar only here?** In version 1 we used optical images on dates when they were clear. The mapped water area then jumped with the *weather*. On 7 September 2021, the same model mapped 187 km² with optical and 125 km² without it. Using the same input on every date makes the dates comparable. For dates with a clear optical image, the notebook also makes a map with both satellites, as a cross-check.
+
+**Which model makes these maps?** The final version 3 model with the best score on the validation chips. It learned with self-training, and it also gets a radar image from before the flood and the water history of the place. It was not trained with real clouds.
 
 **What we found.** The area is about 236 km²:
 
 ```
   Water area from radar, km2
-   3 Jun    23  #####
+   3 Jun    21  ####
   15 Jun    25  #####
-  27 Jun    53  ###########
+  27 Jun    54  ###########
    9 Jul   162  ################################
-  21 Jul   169  ##################################
-   2 Aug   155  ###############################
-  14 Aug   132  ##########################
-  26 Aug   154  ###############################
-   7 Sep   134  ###########################
-  19 Sep   101  ####################
-   1 Oct    57  ###########
-  13 Oct    64  #############
-  25 Oct   112  ######################
+  21 Jul   166  #################################
+   2 Aug   158  ################################
+  14 Aug   141  ############################
+  26 Aug   155  ###############################
+   7 Sep   141  ############################
+  19 Sep   100  ####################
+   1 Oct    56  ###########
+  13 Oct    58  ############
+  25 Oct   104  #####################
 ```
 
-![Radar image, hydroperiod map and seasonal flooding map for Bihar](../run2_results/fig_hydroperiod.png)
+![Radar image, hydroperiod map and seasonal flooding map for Bihar](../run3_results/final/fig_hydroperiod.png)
 
 In the maps, darker blue means that the spot was under water on more dates.
 
-- **The season has a clear shape.** Water rises sharply in early July, peaks on 21 July at 169 km² (about 72% of the area), stays high through August, and drains in September.
+- **The season has a clear shape.** Water rises sharply in early July, peaks on 21 July at 166 km² (about 70% of the area), stays high through August, and drains in September.
 - **It rises again in late October.** On that date the maps that use the optical image also show more water than on 1 October, so it's not only a radar effect. We haven't checked the cause.
 
 **Does radar miss water here? Probably, yes.** On the 7 dates with a usable optical image, we compared three ways of mapping the same clear ground:
@@ -949,8 +1147,8 @@ In the maps, darker blue means that the spot was under water on more dates.
   Total water area found, compared with the simple water index (= 100)
 
     Simple water index (MNDWI > 0)   ########################################  100
-    Our model, both satellites       ###############################            78
-    Our model, radar only            #######################                    57
+    Our model, both satellites       ##############################            76
+    Our model, radar only            #######################                   57
 ```
 
 The simple index tends to mark too much, such as wet soil, so the true gap is smaller than it looks. Still, the Bihar flood areas are best read as **low estimates**.
@@ -959,7 +1157,7 @@ We have **no hand labels in Bihar**, so this shows how the model can be used. It
 
 ---
 
-## 14. How we get insights from the data
+## 15. How we get insights from the data
 
 Each question from Section 1 follows the same path from raw data to an answer:
 
@@ -973,6 +1171,9 @@ Each question from Section 1 follows the same path from raw data to an answer:
 | **2. What do clouds do?** | IoU at 0, 25, 50, 75 and 100% cloud | When radar takes over from optical, and how much fusion saves |
 | **3. Which labels are best?** | Same model, five label settings, always tested on hand labels | Whether to spend effort on more labels or on better ones |
 | **4. How long was the land flooded?** | Count of water dates per pixel in Bihar | Where water stays longest, and when it rises and drains |
+| **5. Does it work on new floods with real clouds?** | IoU under real cloud on 7 new floods, against a control | Whether the clouds help, or only the extra pictures |
+| **6. Does it work in a new Indian flood?** | IoU on 68 Indian chips, against the rules used in Indian studies | Whether AI is worth it for India |
+| **7. Is it better than earlier methods?** | All methods rebuilt and trained on the same chips | Whether the design matters, or the data |
 | **Which part of the model helps?** | Full model against the model with one part removed | What to keep, and what to drop |
 | **Does it find flood water, or only rivers?** | Recall on permanent water and on other water, separately | Whether it is useful for floods. (In clear sky: 99.4% and 89.7%) |
 
@@ -991,7 +1192,7 @@ Each question from Section 1 follows the same path from raw data to an answer:
 
 ---
 
-## 15. Limitations
+## 16. Limitations
 
 What the project can't do or can't prove, stated openly:
 
@@ -999,7 +1200,9 @@ What the project can't do or can't prove, stated openly:
 
 | Limitation | Why it matters |
 |---|---|
-| Pretend clouds are not real clouds | Real thin cloud and haze are more varied than ours |
+| Pretend clouds are not real clouds | Real thin cloud and haze are more varied than ours. That's why we also test on real clouds |
+| The water labels in the real-cloud dataset were drawn on radar images | They favour models that use radar |
+| All Indian hand labels come from one flood (Assam, August 2016) | We can't be sure that the result holds for other Indian floods |
 | Hand labels were drawn only where the optical image was clear | Clear-sky scores favour models that use optical images |
 | The test set is small: 90 chips, 14 from India and 15 from Bolivia | One unusual chip can move a score, so look at the ranges and not only the averages |
 | Weak labels contain mistakes | The model can learn those mistakes |
@@ -1020,6 +1223,11 @@ What the project can't do or can't prove, stated openly:
 | Limitation | Why it matters |
 |---|---|
 | Cross-attention did not clearly beat concatenation | We can't claim that attention is better, only that fusion is |
+| SMAGNet with the same inputs or the same training is about as good | Gated fusion is not our invention, and we can't claim a better design |
+| In clear sky, a plain optical U-Net is as good or slightly better | Our model is worth using when there are clouds |
+| Our copy of Prithvi scores below its published result | We can't claim to beat Prithvi in clear sky |
+| Real-cloud training lowered the clear-sky score in India | Better under cloud can mean worse in clear sky |
+| The real-cloud idea came after a weak first result in India | The India real-cloud test is not a surprise test. The 7 new floods are |
 | Removing the gate didn't lower the score | We can't claim that the gate improves accuracy, only that it finds clouds |
 | Under full cloud we are only as good as radar | Fusion can't bring back information that isn't there |
 | The ablations and the `otsu` and `agree` settings use one seed | Small differences there may be luck |
@@ -1027,11 +1235,11 @@ What the project can't do or can't prove, stated openly:
 | No ground truth in Bihar | The Bihar maps are a demonstration, not a measured result |
 | The permanent-water map marks very little of the Bihar area | So "seasonal flooding" there still includes some river channels |
 
-**What could come next:** test on images with real cloud, compare the Bihar maps with official flood outlines from Copernicus EMS, and add more hand-labelled Indian chips.
+**What could come next:** label 25 to 30 chips from a second Indian flood by hand (such as Bihar 2021), and compare the Bihar maps with official flood outlines from Copernicus EMS.
 
 ---
 
-## 16. Small dictionary
+## 17. Small dictionary
 
 | Word | Simple meaning |
 |---|---|
@@ -1042,6 +1250,7 @@ What the project can't do or can't prove, stated openly:
 | **Bootstrap** | Re-drawing the test chips many times to see how much is luck |
 | **Chip** | One square picture, 512 x 512 pixels |
 | **Cross-attention** | Two images asking each other for useful information |
+| **Control** | A twin model that is the same except for one thing, to see what that thing does |
 | **dB (decibel)** | The unit for echo strength. Lower means darker |
 | **Encoder / decoder** | The part that understands / the part that draws |
 | **Feature** | A clue made from the raw data |
@@ -1055,7 +1264,9 @@ What the project can't do or can't prove, stated openly:
 | **Loss** | A number for how wrong the model is |
 | **NDWI / MNDWI** | Water indices: clues that are high for water |
 | **Optical** | An image made with light, like a photo |
+| **Otsu** | A simple rule that picks the best cut-off between dark and bright pixels |
 | **SAR** | Synthetic aperture radar, the kind of radar on Sentinel-1 |
+| **Self-training** | A model learns from labels made by an earlier version of itself |
 | **Seed** | The random starting point of a training run |
 | **Segmentation** | Giving every pixel a label |
 | **Speckle** | The graininess of radar images |
@@ -1069,6 +1280,8 @@ What the project can't do or can't prove, stated openly:
 
 - **Sen1Floods11:** Bonafilia et al., *Sen1Floods11: a georeferenced dataset to train and test deep learning flood algorithms for Sentinel-1*, CVPR Workshops 2020. [Data and code](https://github.com/cloudtostreet/Sen1Floods11)
 - **Sentinel-1 and Sentinel-2:** European Union Copernicus programme
+- **C2S-MS Floods:** Cloud to Street and Microsoft, CC BY 4.0. [AWS Open Data](https://registry.opendata.aws/c2smsfloods/)
+- **Earlier methods:** full list with links in [COMPARISON_PLAN.md](COMPARISON_PLAN.md#references)
 - **Elevation:** Copernicus DEM GLO-30
 - **Permanent water:** JRC Global Surface Water, Pekel et al., *Nature* 2016
 - **Code:** [`monsoon_flood_mapping.ipynb`](../monsoon_flood_mapping.ipynb)
