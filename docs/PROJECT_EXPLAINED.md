@@ -908,6 +908,8 @@ We removed one part at a time (hand labels, one seed):
 
 Differences of a point or two may be luck, because these tests used one seed.
 
+**We repeated these tests in version 3.** Pretend clouds mattered most again: without them, the score at 50% cloud fell from 77.0 to 49.5. The other parts again made only small differences there. One hint appeared in both runs: on Bolivia, the place the model never saw, the added clues seem to help (82.2 with them and 73.6 without them in version 3).
+
 ### 12.5 Other useful findings
 
 - **AI helps.** In clear sky the simple water-index rule scores 64.5 and the radar threshold rule scores 54.6. Our model scores 85.9.
@@ -919,7 +921,7 @@ Differences of a point or two may be luck, because these tests used one seed.
 
 ## 13. Harder tests: real clouds, new floods and earlier methods
 
-> These results come from **version 3** of the notebook: 142 of its 179 training runs are finished. The scores in 13.2 to 13.4 are complete, with 3 seeds each unless a note says otherwise. The ones in 13.5 are **interim**, and one more Kaggle session will complete them. Details: [run3_results/README.md](../run3_results/README.md).
+> These results come from **version 3** of the notebook: all 179 training runs are finished. Each score is the average of 3 seeds unless a note says otherwise. Details: [run3_results/README.md](../run3_results/README.md).
 
 Section 12 left three questions open:
 
@@ -1042,16 +1044,16 @@ Water IoU (%) on the 90 test chips:
 
 - **Fusion is for cloudy days.** In clear sky, a plain optical U-Net is as good as ours or slightly better.
 - **SMAGNet with equal inputs is not clearly behind us.** Much of the gap to the published version comes from what the network sees, not from how it is built.
-- **We can't claim to beat Prithvi in clear sky.** When trained on clear images only, our copy scores 79.9, below its published 82 to 83. Our copy is probably not as good as the authors' own.
+- **We can't claim to beat Prithvi in clear sky.** When trained on clear images only, our copy scores 79.9 (1 seed), below its published 82 to 83. Our copy is probably not as good as the authors' own.
 
-### 13.5 Other ideas we tried (interim)
+### 13.5 Other ideas we tried
 
-| Idea | Simple meaning | Result so far |
+| Idea | Simple meaning | Result |
 |---|---|---|
-| **Self-training** | Our own model labels the 4,160 weak chips again, and a new model learns from those labels | +1.0 to +2.7 points with 2 seeds. Could be luck |
+| **Self-training** | Our own model labels the 4,160 weak chips again, and a new model learns from those labels | +1.2 to +2.2 points. Could be luck |
 | **Before-flood radar and water history** | Show the model what the place looked like before | No clear gain for our fusion model |
-| **SMAGNet's home ground** | Train and test on the second dataset | Ours 81.2 (2 seeds), SMAGNet 79.6 (1 seed). Not a clear difference |
-| **Self-training, tested on the 7 new floods** | The same idea, without real clouds in training | Whole image: SMAGNet 83.3, ours 81.1 (2 seeds). Here SMAGNet did better |
+| **SMAGNet's home ground** | Train and test on the second dataset | Ours 81.2, SMAGNet 80.0. Not a clear difference |
+| **Self-training, tested on the 7 new floods** | The same idea, without real clouds in training | Whole image: SMAGNet 83.6, ours 81.1. **Here SMAGNet is better** |
 
 ### 13.6 What we can and can't say
 
@@ -1061,7 +1063,8 @@ Water IoU (%) on the 90 test chips:
 | Training on more floods, with their real clouds, makes the model much better on new floods | **Yes** |
 | It beats the NRSC/ISRO-style rule on an Indian flood it never saw | **Yes, over the whole image, for one flood** |
 | It beats SegFormer and Prithvi under cloud | **Yes** |
-| Our network design is better than concatenation or SMAGNet | **No** |
+| Our network design is better than concatenation or SMAGNet | **No.** The winner changes with the test |
+| Self-training or before-flood radar helps | **Not shown** |
 | Our model is the best in clear sky | **No** |
 | Joining radar and optical with gates is a new idea | **No.** SMAGNet did it first |
 
@@ -1108,32 +1111,34 @@ This number is called the **hydroperiod**: the share of observed dates on which 
   Take away permanent water (JRC map)   --->  SEASONAL FLOODING MAP
 ```
 
-**Why radar only here?** In version 1 we used optical images on dates when they were clear. The mapped water area then jumped with the *weather*. On 7 September 2021, the same model mapped 187 km² with optical and 125 km² without it. Using the same input on every date makes the dates comparable. For dates with a clear optical image, version 2 also makes a map with both satellites, as a cross-check.
+**Why radar only here?** In version 1 we used optical images on dates when they were clear. The mapped water area then jumped with the *weather*. On 7 September 2021, the same model mapped 187 km² with optical and 125 km² without it. Using the same input on every date makes the dates comparable. For dates with a clear optical image, the notebook also makes a map with both satellites, as a cross-check.
+
+**Which model makes these maps?** The final version 3 model with the best score on the validation chips. It learned with self-training, and it also gets a radar image from before the flood and the water history of the place. It was not trained with real clouds.
 
 **What we found.** The area is about 236 km²:
 
 ```
   Water area from radar, km2
-   3 Jun    23  #####
+   3 Jun    21  ####
   15 Jun    25  #####
-  27 Jun    53  ###########
+  27 Jun    54  ###########
    9 Jul   162  ################################
-  21 Jul   169  ##################################
-   2 Aug   155  ###############################
-  14 Aug   132  ##########################
-  26 Aug   154  ###############################
-   7 Sep   134  ###########################
-  19 Sep   101  ####################
-   1 Oct    57  ###########
-  13 Oct    64  #############
-  25 Oct   112  ######################
+  21 Jul   166  #################################
+   2 Aug   158  ################################
+  14 Aug   141  ############################
+  26 Aug   155  ###############################
+   7 Sep   141  ############################
+  19 Sep   100  ####################
+   1 Oct    56  ###########
+  13 Oct    58  ############
+  25 Oct   104  #####################
 ```
 
-![Radar image, hydroperiod map and seasonal flooding map for Bihar](../run2_results/fig_hydroperiod.png)
+![Radar image, hydroperiod map and seasonal flooding map for Bihar](../run3_results/final/fig_hydroperiod.png)
 
 In the maps, darker blue means that the spot was under water on more dates.
 
-- **The season has a clear shape.** Water rises sharply in early July, peaks on 21 July at 169 km² (about 72% of the area), stays high through August, and drains in September.
+- **The season has a clear shape.** Water rises sharply in early July, peaks on 21 July at 166 km² (about 70% of the area), stays high through August, and drains in September.
 - **It rises again in late October.** On that date the maps that use the optical image also show more water than on 1 October, so it's not only a radar effect. We haven't checked the cause.
 
 **Does radar miss water here? Probably, yes.** On the 7 dates with a usable optical image, we compared three ways of mapping the same clear ground:
@@ -1142,8 +1147,8 @@ In the maps, darker blue means that the spot was under water on more dates.
   Total water area found, compared with the simple water index (= 100)
 
     Simple water index (MNDWI > 0)   ########################################  100
-    Our model, both satellites       ###############################            78
-    Our model, radar only            #######################                    57
+    Our model, both satellites       ##############################            76
+    Our model, radar only            #######################                   57
 ```
 
 The simple index tends to mark too much, such as wet soil, so the true gap is smaller than it looks. Still, the Bihar flood areas are best read as **low estimates**.
@@ -1230,7 +1235,7 @@ What the project can't do or can't prove, stated openly:
 | No ground truth in Bihar | The Bihar maps are a demonstration, not a measured result |
 | The permanent-water map marks very little of the Bihar area | So "seasonal flooding" there still includes some river channels |
 
-**What could come next:** finish the last side experiments, label 25 to 30 chips from a second Indian flood by hand (such as Bihar 2021), and compare the Bihar maps with official flood outlines from Copernicus EMS.
+**What could come next:** label 25 to 30 chips from a second Indian flood by hand (such as Bihar 2021), and compare the Bihar maps with official flood outlines from Copernicus EMS.
 
 ---
 
