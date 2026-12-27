@@ -1,0 +1,4 @@
+a,b,condition,seeds,diff,low,high,low_events,high_events,p,p_holm
+Cross-attention (ours),SMAGNet (2026),clear 0%,2,5.142,2.046,9.72,2.057,9.071,0.001,0.002
+Cross-attention (ours),SMAGNet (2026),real 50%,2,6.361,1.361,12.295,0.982,11.659,0.008,0.015
+Cross-attention (ours),SMAGNet (2026),real 100%,2,3.863,-0.204,9.103,-0.843,9.358,0.067,0.067

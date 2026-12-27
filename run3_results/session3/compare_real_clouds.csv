@@ -1,0 +1,6 @@
+a,b,condition,seeds,diff,low,high,low_events,high_events,p,p_holm
+Cross-attention (ours) (stft),Cross-attention (ours) (ft),clear 0%,2,0.518,-0.894,1.812,-3.715,1.659,0.444,0.444
+Cross-attention (ours) (stft),Concatenation (stft),clear 0%,2,1.302,-0.214,2.946,-1.861,6.851,0.096,0.192
+Cross-attention (ours) (stft),SMAGNet (2026) (stft),clear 0%,2,-2.201,-4.219,-0.405,-5.935,6.325,0.016,0.048
+Cross-attention (ours) (stft),Optical only (stft),clear 0%,1,5.76,2.944,8.701,-1.539,8.813,0.0,0.002
+Cross-attention (ours) (stft),SAR only (stft),clear 0%,2,4.448,2.181,6.826,1.457,15.287,0.0,0.002

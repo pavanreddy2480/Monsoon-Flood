@@ -1,0 +1,22 @@
+a,b,condition,seeds,diff,low,high,low_events,high_events,p,p_holm
+Cross-attention (ours),Concatenation,clear 0%,3,0.03,-0.236,0.317,,,0.841,1.0
+Cross-attention (ours),Concatenation,real 50%,3,0.149,-0.53,0.74,,,0.648,1.0
+Cross-attention (ours),Concatenation,real 100%,3,0.371,-0.439,1.115,,,0.383,1.0
+Cross-attention (ours),SMAGNet (2026),clear 0%,3,10.844,8.615,13.981,,,0.0,0.008
+Cross-attention (ours),SMAGNet (2026),real 50%,3,8.32,4.552,13.355,,,0.0,0.008
+Cross-attention (ours),SMAGNet (2026),real 100%,3,4.454,0.083,9.387,,,0.044,0.305
+Cross-attention (ours),Optical only,clear 0%,3,2.294,1.237,3.238,,,0.0,0.008
+Cross-attention (ours),Optical only,real 50%,3,10.684,7.389,13.569,,,0.0,0.008
+Cross-attention (ours),Optical only,real 100%,3,44.121,33.116,53.189,,,0.0,0.008
+Cross-attention (ours),SAR only,clear 0%,3,29.583,22.638,38.051,,,0.0,0.008
+Cross-attention (ours),SAR only,real 50%,3,14.497,10.07,20.244,,,0.0,0.008
+Cross-attention (ours),SAR only,real 100%,3,1.601,-0.076,3.599,,,0.064,0.322
+Cross-attention (ours),"Otsu on VV (IIT Roorkee, Patna)",clear 0%,3,27.178,21.298,34.894,,,0.0,0.008
+Cross-attention (ours),"Otsu on VV (IIT Roorkee, Patna)",real 50%,3,12.092,8.171,17.023,,,0.0,0.008
+Cross-attention (ours),"Otsu on VV (IIT Roorkee, Patna)",real 100%,3,-0.804,-4.848,3.573,,,0.753,1.0
+Cross-attention (ours),Tile Otsu + HAND (NRSC/ISRO),clear 0%,3,24.579,18.581,32.325,,,0.0,0.008
+Cross-attention (ours),Tile Otsu + HAND (NRSC/ISRO),real 50%,3,9.493,5.779,14.195,,,0.0,0.008
+Cross-attention (ours),Tile Otsu + HAND (NRSC/ISRO),real 100%,3,-3.403,-6.974,0.031,,,0.053,0.319
+Cross-attention (ours),Otsu VV and VH + change (Kosi),clear 0%,3,38.046,33.166,43.528,,,0.0,0.008
+Cross-attention (ours),Otsu VV and VH + change (Kosi),real 50%,3,22.959,19.081,26.656,,,0.0,0.008
+Cross-attention (ours),Otsu VV and VH + change (Kosi),real 100%,3,10.064,5.913,14.391,,,0.0,0.008

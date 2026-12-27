@@ -1,61 +1,81 @@
-# Version 3 results after two sessions (interim)
+# Version 3 results after three sessions
 
-**Do not cite these numbers as final.** 100 of 173 planned runs are finished. The number of seeds is given in every table. Files: [`session2`](session2) (all finished runs, use these) and [`session1`](session1) (older).
+142 of 179 planned runs are finished. **The experiments in tables 1 to 3 are complete, with three seeds each** unless a table says otherwise. Still open: the third seed of self-training, two seeds of SMAGNet on C2S-MS, and the one-seed ablations. Files: [`session3`](session3) (all finished runs, use these), [`session2`](session2) and [`session1`](session1) (older).
 
-Water IoU in %. "Synthetic cloud" is opaque simulated cloud that the model is not told about.
+Water IoU in %, mean ± standard deviation over seeds. Differences are given with a 95 % interval over chips; p-values are Holm-corrected. "Synthetic cloud" is opaque simulated cloud that the model is not told about.
 
 ## 1. New floods with real clouds (the independent test)
 
 455 chips of 7 floods that were not used for training, model selection or thresholds. The control uses the same chips, but the area under real cloud is left out of the training.
 
-| Model | Seeds | All pixels | Only under real cloud |
-|---|---:|---:|---:|
-| **Cross-attention, trained with real clouds** | 1 | **89.2** | **85.7** |
-| The same, control | 1 | 86.5 | 81.1 |
-| Cross-attention, hand labels only | 3 | 81.8 ± 1.5 | 68.1 ± 4.8 |
-| Radar only, trained with real clouds | 1 | 85.2 | 84.8 |
-| Otsu on VV | – | 39.9 | 59.3 |
+| Model | All pixels | Only under real cloud |
+|---|---:|---:|
+| Cross-attention, hand labels only | 81.8 ± 1.5 | 68.1 ± 4.8 |
+| Cross-attention, more floods, clouds left out (control) | 87.5 ± 1.0 | 82.3 ± 1.4 |
+| **Cross-attention, more floods with real clouds** | **88.7 ± 0.5** | **85.6 ± 0.4** |
+| Concatenation, same training | 88.7 ± 0.4 | 85.5 ± 0.6 |
+| SMAGNet, same training | 87.6 ± 0.6 | 86.2 ± 0.8 |
+| Radar only, same training | 85.0 ± 0.7 | 84.4 ± 0.7 |
+| Radar only, hand labels only | 80.4 ± 2.9 | 78.0 ± 3.9 |
+| Otsu on VV (no training) | 39.9 | 59.3 |
 
-* Real clouds against control: **+4.6 [2.3, 7.6]** under cloud and +2.8 [1.2, 4.8] over all pixels (p = 0.002 after correction). Over whole floods the intervals are [1.5, 16.5] and [−0.2, 4.1].
-* Per flood, it is better than the control in five of the six floods with water under cloud, and worse in one (Congo, 60.0 against 79.7).
-* Under cloud it is level with radar only (+1.0 [−0.5, 2.9]). Fusion helps over the whole image (+4.0 [2.6, 5.8]).
-* SMAGNet and concatenation have not been trained with real clouds for this test yet. They are in the next session.
+* The whole change brings **+17.5 [11.5, 24.7]** under cloud. About 14 of these points come from the additional floods and their radar-based labels (the control), and **+3.3 [1.6, 5.4]** (p = 0.003) from learning under real clouds.
+* If whole floods are resampled instead of chips, the cloud effect keeps its sign under cloud ([1.0, 13.5]) but not over all pixels (+1.2, [−0.5, 2.1]).
+* Per flood it is better than the control in five of the six floods with water under cloud, and worse in one (Congo, 64.8 against 81.0).
+* **The network design hardly matters here.** Concatenation is equal. SMAGNet is 1.1 lower over all pixels (p = 0.038, but the interval over floods includes zero) and 0.6 higher under cloud (not a clear difference).
+* Under cloud, fusion is not clearly better than radar only (+1.2 [−0.4, 3.5]). Over the whole image it is (+3.7 [2.2, 5.6]).
 
 ## 2. India, no Indian chip in training (68 chips, Assam 2016)
 
-| Model | Seeds | Real monsoon clouds, all pixels | Only under real cloud | Clear sky, hand labels |
-|---|---:|---:|---:|---:|
-| **Cross-attention, trained with real clouds** | 1 | **57.7** | **49.6** | 70.4 |
-| The same, control | 1 | 57.1 | 45.3 | 72.4 |
-| Concatenation, trained with real clouds | 1 | 56.3 | 49.5 | 72.0 |
-| SMAGNet, trained with real clouds | 1 | 52.9 | 47.9 | 63.4 |
-| Cross-attention, no real clouds | 2 | 51.2 ± 0.3 | 36.2 ± 2.6 | **78.5 ± 0.1** |
-| Tile Otsu + HAND (NRSC/ISRO style) | – | 48.0 | 48.0 | 54.2 |
-| Otsu on VV (IIT Roorkee style) | – | 46.1 | 44.1 | 51.6 |
+| Model | Real monsoon clouds, all pixels | Only under real cloud | Clear sky, hand labels |
+|---|---:|---:|---:|
+| **Cross-attention, trained with real clouds** | **57.6 ± 0.1** | **49.1 ± 0.4** | 70.2 ± 1.6 |
+| The same, control | 56.5 ± 0.7 | 44.0 ± 1.5 | 71.7 ± 1.6 |
+| Concatenation, trained with real clouds | 55.5 ± 0.8 | 47.9 ± 1.5 | 71.4 ± 0.5 |
+| SMAGNet, trained with real clouds | 52.7 ± 0.4 | 46.6 ± 1.2 | 63.4 ± 0.2 |
+| Cross-attention, no real clouds | 51.1 ± 0.2 | 36.4 ± 1.9 | **78.8 ± 0.5** |
+| Tile Otsu + HAND (NRSC/ISRO style) | 48.0 | 48.0 | 54.2 |
+| Otsu on VV (IIT Roorkee style) | 46.1 | 44.1 | 51.6 |
 
-* Over the whole image it beats the NRSC-style rule by 9.7 [3.3, 16.3] (p = 0.019). Only under cloud it is level with it: +1.6 [−8.9, 13.4].
-* It loses about 8 points in clear sky on the hand labels, though this is not a clear difference (interval −17.3 to 0.7). The control loses about 6, so most of the loss comes from the other places or the other kind of label, and not from the clouds.
-* The idea was added after the weak first result on these chips, so this is not a blind test.
+* Over the whole image it beats the NRSC-style rule by **9.6 [3.3, 16.1]** (p = 0.019) and SMAGNet by 4.9 [1.1, 9.1] (p = 0.034). SMAGNet has fewer inputs in this test.
+* Real clouds against control, only under cloud: **+5.1 [1.7, 11.1]** (p = 0.010).
+* Only under cloud it is level with the NRSC-style rule: +1.1 [−9.4, 12.7].
+* In clear sky it is 8.6 points lower than without the additional floods (interval −17.7 to 0.0). The control loses 7.1, so most of this comes from the other floods or the radar-based labels.
+* The idea was added after the weak first result on these chips, so this is not a blind test. All chips show one flood.
 
 ## 3. Earlier methods on Sen1Floods11 (same 252 hand-labelled chips, same recipe)
 
-| Model | Seeds | Clear | 50 % synthetic cloud | 100 % synthetic cloud |
-|---|---:|---:|---:|---:|
-| Cross-attention (ours) | 3 | 85.6 ± 0.5 | 77.1 ± 0.2 | 69.2 ± 0.2 |
-| Concatenation (ours) | 3 | 85.3 ± 1.0 | 76.1 ± 1.3 | 67.8 ± 1.2 |
-| SMAGNet, published inputs | 2 | 79.6 ± 0.8 | 71.2 ± 0.1 | 65.4 ± 0.1 |
-| SMAGNet, with all our inputs | 2 | 83.1 ± 0.0 | 74.7 ± 0.3 | 68.3 ± 0.4 |
-| SegFormer-B2 (optical) | 2 | 83.4 ± 0.0 | 64.2 ± 0.4 | 0.0 |
-| Prithvi-EO-2.0 300M (optical) | 2 | 79.4 ± 0.4 | 67.1 ± 0.4 | 4.5 ± 3.6 |
-| U-Net, optical, trained on clear images only | 2 | **86.2 ± 0.1** | 20.8 ± 1.1 | 8.9 ± 1.4 |
+| Model | Clear | 50 % synthetic cloud | 100 % synthetic cloud |
+|---|---:|---:|---:|
+| **Cross-attention (ours)** | 85.6 ± 0.5 | **77.1 ± 0.2** | **69.2 ± 0.2** |
+| Concatenation (ours) | 85.3 ± 1.0 | 76.1 ± 1.3 | 67.8 ± 1.2 |
+| SMAGNet, with all our inputs | 83.2 ± 0.2 | 74.7 ± 0.2 | 68.4 ± 0.3 |
+| SMAGNet, published inputs | 79.8 ± 0.6 | 71.2 ± 0.1 | 65.4 ± 0.1 |
+| SegFormer-B2 (optical) | 83.2 ± 0.3 | 64.4 ± 0.4 | 0.0 |
+| Prithvi-EO-2.0 300M (optical) | 78.7 ± 1.4 | 67.1 ± 0.3 | 3.7 ± 3.0 |
+| FCN-ResNet50 (radar) | 67.4 ± 1.0 | 67.4 ± 1.0 | 67.4 ± 1.0 |
+| U-Net, optical, trained on clear images only | **86.2 ± 0.1** | see `all_runs.csv` | see `all_runs.csv` |
 
-* Ours beats SMAGNet as published in clear sky (+6.0) and at 50 % cloud (+5.8). With all our inputs SMAGNet comes within 2.5 [−0.5, 7.0], which is **not a clear difference**. More than half of the gap comes from the inputs.
-* **In clear sky a plain optical U-Net is as good as ours or better.** The case for fusion is cloud, not clear sky.
-* That U-Net scores 86.2 here and 84.0 in the literature, so our values must not be set directly against published ones.
-* Cross-attention still ties with concatenation in every test.
-* Self-training adds 1.0 to 2.7 points, which is not a clear difference. Water history and the before-flood radar add nothing for the fusion model.
-* On SMAGNet's own dataset (C2S-MS, 1 seed) ours has 81.6 and SMAGNet 79.6, also not a clear difference. The published SMAGNet value is 86.5, with another split and longer training.
-* With self-training and no real clouds in training, SMAGNet was better than ours on the unseen floods (83.3 against 81.1, p = 0.048).
+* At 50 % cloud ours beats SMAGNet as published (+5.9), SegFormer (+12.8), Prithvi (+10.0) and the radar FCN (+9.7), all with p ≤ 0.011.
+* SMAGNet with all our inputs is 2.3 to 2.4 points lower, which is **not a clear difference** ([−0.1, 6.8] clear, [−0.4, 6.8] at 50 % cloud).
+* **In clear sky an optical U-Net is as good as ours or slightly better** (+0.6 [0.0, 1.3], p = 0.085). The case for fusion is cloud, not clear sky.
+
+**Does our scoring agree with published values?** Trained and scored on clear images only:
+
+| Model | Published | Here |
+|---|---:|---:|
+| U-Net, ResNet-34 | 84.0 | 86.2 ± 0.1 |
+| SegFormer-B2 | 83.4 ± 0.3 | 85.2 (1 seed) |
+| Prithvi-EO-2.0 300M | 82.2 to 83.1 | 79.9 (1 seed) |
+
+U-Net and SegFormer come out about 2 points above the literature and Prithvi 2 to 3 points below. **Our Prithvi is therefore weaker than the authors' own, and a claim to beat Prithvi in clear sky is not safe.** Under heavy cloud the gap is far larger than this. Scores measured here must not be set directly against published ones.
+
+## 4. Other findings
+
+* Cross-attention and concatenation are not clearly different in any planned comparison.
+* Self-training adds 1.0 to 2.7 points (2 seeds), not a clear difference. Water history and the before-flood radar add nothing for the fusion model.
+* On C2S-MS itself ours has 81.2 ± 0.6 (2 seeds) and SMAGNet 79.6 (1 seed), not a clear difference. The published SMAGNet value is 86.5, with another split and longer training.
+* With self-training and without real clouds in training, SMAGNet was better than ours on the 7 new floods (83.3 against 81.1, 2 seeds, p = 0.048).
 
 ---
 

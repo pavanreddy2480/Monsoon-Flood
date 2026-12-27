@@ -1,0 +1,13 @@
+a,b,condition,seeds,diff,low,high,low_events,high_events,p,p_holm
+"Cross-attention (ours), self-training",version 2,clear 0%,2,1.048,-0.139,3.473,-0.146,3.328,0.198,1.0
+"Cross-attention (ours), self-training",version 2,real 50%,2,2.097,-0.338,5.211,-0.227,5.246,0.122,1.0
+"Cross-attention (ours), self-training",version 2,real 100%,2,2.739,-0.443,6.972,-0.347,7.626,0.12,1.0
+"Cross-attention (ours), self-training + priors",self-training,clear 0%,2,0.129,-0.147,0.507,-0.209,0.612,0.456,1.0
+"Cross-attention (ours), self-training + priors",self-training,real 50%,2,0.246,-0.651,1.083,-0.661,1.346,0.553,1.0
+"Cross-attention (ours), self-training + priors",self-training,real 100%,2,-0.133,-2.214,1.317,-1.705,1.495,0.968,1.0
+"SAR only, self-training",version 2,clear 0%,2,2.917,0.016,7.582,-0.131,9.398,0.048,0.576
+"SAR only, self-training",version 2,real 50%,2,2.917,0.016,7.582,-0.131,9.398,0.048,0.576
+"SAR only, self-training",version 2,real 100%,2,2.917,0.016,7.582,-0.131,9.398,0.048,0.576
+"SAR only, self-training + priors",self-training,clear 0%,2,-1.555,-4.486,0.823,-4.959,0.788,0.254,1.0
+"SAR only, self-training + priors",self-training,real 50%,2,-1.555,-4.486,0.823,-4.959,0.788,0.254,1.0
+"SAR only, self-training + priors",self-training,real 100%,2,-1.555,-4.486,0.823,-4.959,0.788,0.254,1.0
