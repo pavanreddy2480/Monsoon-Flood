@@ -1,0 +1,4 @@
+a,b,condition,seeds,diff,low,high,low_events,high_events,p,p_holm
+Cross-attention (ours),"Optical only, published recipe",clear 0%,3,-0.627,-1.285,-0.03,-1.334,-0.001,0.042,0.085
+Cross-attention (ours),"SegFormer-B2, published recipe",clear 0%,1,0.914,-0.113,1.916,-0.442,2.018,0.083,0.085
+Cross-attention (ours),"Prithvi-EO-2.0 300M, published recipe",clear 0%,1,6.267,3.862,9.609,4.114,9.812,0.0,0.001

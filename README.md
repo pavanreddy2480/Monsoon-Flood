@@ -12,32 +12,42 @@ New here? [`docs/PROJECT_EXPLAINED.md`](docs/PROJECT_EXPLAINED.md) explains the 
 5. Set `QUICK = False` and use **Save Version → Save & Run All**.
 6. If the summary at the end does not list all runs as finished, open a new session, attach the output of the last version, and run again. Finished runs are skipped, and most interrupted runs continue from their last checkpoint.
 
-**Time:** after the third version 3 session about 7 hours remain, so **one more session** finishes everything. Attach the latest output. The experiments behind the main claims are already complete. No new run starts after `TIME_BUDGET_H` (10 hours), so that the tables and figures are always made. With two GPUs, two models train at the same time.
+**Status:** all runs are finished, so nothing has to be trained again. A full repeat from zero takes about four sessions. No new run starts after `TIME_BUDGET_H` (10 hours), so that the tables and figures are always made. With two GPUs, two models train at the same time.
 
 ## Version 3: comparison with earlier work
-**Partly run:** see the [results so far](run3_results/README.md). The main experiments are complete. Version 3 rebuilds SMAGNet, SegFormer-B2, Prithvi-EO-2.0 and an FCN and trains them on the same chips as our model. It also tests on real clouds, tests on India without any Indian training chip, and adds self-training, a before-flood radar image and water history. The [comparison plan](docs/COMPARISON_PLAN.md) explains the design, the published results and which claims the results can support.
+**Finished:** see the [final results](run3_results/README.md). Version 3 rebuilds SMAGNet, SegFormer-B2, Prithvi-EO-2.0 and an FCN and trains them on the same chips as our model. It also tests on real clouds, tests on India without any Indian training chip, and adds self-training, a before-flood radar image and water history. The [comparison plan](docs/COMPARISON_PLAN.md) explains the design, the published results and which claims the results can support.
 
 **Read the [project report (draft)](docs/REPORT.md)** for the method, results and limitations.
 
-## Results (run 2)
-Water IoU in % on the 90 official test chips. Weak pre-training, then hand fine-tuning; mean ± SD over three seeds. "Realistic" clouds are opaque, and the model is not told where they are.
+## Main results
+Water IoU in %, mean ± SD over three seeds. The [results page](run3_results/README.md) has all tables, intervals and caveats.
 
-| Model | Clear | 50 % realistic cloud | 100 % realistic cloud | Bolivia (unseen), clear |
-|---|---|---|---|---|
-| SAR only | 67.3 ± 1.0 | 67.3 ± 1.0 | 67.3 ± 1.0 | 51.9 ± 8.0 |
-| Optical only | 85.5 ± 0.5 | 67.0 ± 0.6 | 4.9 ± 6.0 | 83.0 ± 0.1 |
-| Early fusion | 84.8 ± 0.1 | 77.1 ± 0.6 | 67.1 ± 0.6 | 81.7 ± 0.5 |
-| Concatenation | 86.2 ± 0.2 | 76.7 ± 0.3 | 67.9 ± 1.1 | 81.7 ± 1.2 |
-| Cross-attention (ours) | 85.9 ± 0.7 | 77.9 ± 0.6 | 68.2 ± 0.5 | 82.3 ± 0.5 |
+**Seven floods that were not used in training, with real clouds (455 chips)**
 
-![IoU against cloud cover](run2_results/fig_cloud_curves_ft.png)
+| Model | Whole image | Only under real cloud |
+|---|---:|---:|
+| Cross-attention, hand labels only | 81.8 ± 1.5 | 68.1 ± 4.8 |
+| Control: more floods, cloudy areas left out | 87.5 ± 1.0 | 82.3 ± 1.4 |
+| **Cross-attention, more floods with real clouds** | **88.7 ± 0.5** | **85.6 ± 0.4** |
+| Concatenation, same training | 88.7 ± 0.4 | 85.5 ± 0.6 |
+| SMAGNet, same training | 87.6 ± 0.6 | 86.2 ± 0.8 |
 
-- At 50 % cloud, cross-attention beats SAR-only and optical-only by 10–11 points (95 % intervals exclude zero).
-- Cross-attention and concatenation are tied: every interval includes zero.
-- Training with synthetic clouds matters most. Without it, IoU at 50 % realistic cloud falls from 77.3 to 43.5 (hand labels, one seed).
-- The Bihar flood-duration map uses radar only and probably misses water. On clear dates it finds 57 % of the area that a simple water index marks, and fusion finds 78 %. The index itself tends to mark too much.
+**An Indian flood that was not used in training, with real monsoon clouds (Assam 2016, 68 chips)**
 
-All tables and figures are in [`run2_results/`](run2_results).
+| Model | Whole image | Only under real cloud |
+|---|---:|---:|
+| **Cross-attention, more floods with real clouds** | **57.6 ± 0.1** | **49.1 ± 0.4** |
+| SMAGNet, same training | 52.7 ± 0.4 | 46.6 ± 1.2 |
+| Threshold rule, NRSC/ISRO style | 48.0 | 48.0 |
+
+![IoU against synthetic cloud cover on Sen1Floods11](run3_results/final/fig_cloud_curves_ft.png)
+
+- **Training data matters more than the network design.** More floods, radar-based labels and real clouds add 17.5 points under cloud on new floods. The clouds themselves explain 3.3 of them.
+- **Cross-attention and concatenation are tied** in every comparison. SMAGNet is not clearly behind when it gets the same inputs.
+- **In clear sky an optical-only U-Net is as good** (86.2 against 85.6 on Sen1Floods11). Fusion pays off under cloud.
+- The Bihar flood-duration map uses the radar image without the optical one and probably misses water. On clear dates it finds 57 % of the area that a simple water index marks. The index itself tends to mark too much.
+
+Tables and figures are in [`run3_results/final/`](run3_results/final). An earlier complete run is in [`run2_results/`](run2_results).
 
 ## What it does
 - Downloads [Sen1Floods11](https://github.com/cloudtostreet/Sen1Floods11) (about 35 GB) and [C2S-MS Floods](https://registry.opendata.aws/c2smsfloods/), and packs them into a cache of about 20 GB.

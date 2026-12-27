@@ -1,0 +1,7 @@
+,0 % removed,25 % removed,50 % removed,75 % removed,100 % removed
+"Cross-attention (ours), measured here",81.2 ± 0.5,80.6 ± 0.2,79.9 ± 0.2,79.4 ± 0.2,77.7 ± 0.2
+"Concatenation, measured here",80.8 ± 0.1,80.3 ± 0.2,79.6 ± 0.2,79.0 ± 0.2,77.7 ± 0.4
+"SMAGNet (2026), measured here",80.0 ± 0.5,79.3 ± 0.6,78.8 ± 0.7,78.1 ± 0.6,76.9 ± 0.8
+"SAR only, measured here",77.6 ± 0.6,77.6 ± 0.6,77.6 ± 0.6,77.6 ± 0.6,77.6 ± 0.6
+"SMAGNet, published",86.5,84.7,83.1,81.2,79.5
+"U-Net (radar), published",79.7,–,–,–,–

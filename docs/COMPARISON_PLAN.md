@@ -2,7 +2,7 @@
 
 This page explains which earlier studies we compare with, how the comparison is kept fair, and which claims the results can support in a paper. The experiments are in Sections 16 to 19 of [`monsoon_flood_mapping.ipynb`](../monsoon_flood_mapping.ipynb) (version 3).
 
-**Status: three of four planned sessions are done, and the main comparisons are complete with three seeds.** The [results](../run3_results/README.md) say which claims hold and which do not.
+**Status: all 179 runs are finished.** The [results](../run3_results/README.md) say which claims hold and which do not.
 
 ## 1. Why published numbers are not enough
 
@@ -119,15 +119,15 @@ Models with inputs 2 and 3 get more information than the earlier methods. They a
 
 ## 5. What we can and cannot claim
 
-| Claim | Verdict after three sessions |
+| Claim | Verdict |
 |---|---|
 | Fusion beats radar alone and optical alone under partial cloud | **Supported** (three seeds) |
 | Training on more floods, with their real clouds, makes the model work much better on new floods | **Supported**: +17.5 points under cloud. The clouds themselves explain 3.3 of them |
 | It works better than Indian threshold rules on an Indian flood unseen in training | **Supported over the whole image** (+9.6), for **one** flood. Only under cloud it is level |
-| Our model beats SMAGNet | **Only as published, with fewer inputs.** With equal inputs the difference is not clear |
+| Our model beats SMAGNet | **Only on Sen1Floods11 and India, and with its published, fewer inputs.** With equal inputs, or on its own dataset, the difference is not clear. Without real-cloud training, SMAGNet is better on the 7 unseen floods |
 | Our model beats SegFormer and Prithvi | **Under cloud, yes.** In clear sky not for SegFormer, and not safe for Prithvi (our version scores below the published one) |
 | Our model is best in clear sky | **No.** An optical U-Net is as good or slightly better |
-| Self-training or before-flood radar helps | **Not shown** so far (two seeds) |
+| Self-training or before-flood radar helps | **Not shown** (three seeds, intervals include zero) |
 | Cross-attention beats concatenation | **Not supported.** Do not claim it |
 
 If our model only ties with SMAGNet or Prithvi, the paper can still make a sound contribution: a controlled comparison under synthetic and real cloud, an event unseen in training in India, and evidence that training with clouds matters more than the fusion block.

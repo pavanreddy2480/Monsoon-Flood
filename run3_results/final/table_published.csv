@@ -1,0 +1,22 @@
+Model,Input,Test water IoU,Bolivia water IoU,Read in
+U-Net,optical,84.03,70.57,"Li et al. 2023, arXiv 2309.14500"
+Prithvi 1.0,optical,81.98,76.62,"Li et al. 2023, arXiv 2309.14500"
+SegFormer-B5,optical,81.89,75.82,"Li et al. 2023, arXiv 2309.14500"
+Prithvi-EO-2.0 300M (10 seeds),optical,82.2,,"Szwarcman et al. 2024, arXiv 2412.02732"
+Prithvi-EO-2.0 600M-TL (10 seeds),optical,83.1,,"Szwarcman et al. 2024, arXiv 2412.02732"
+TerraMind-B,optical,82.9,,Table 1 of arXiv 2601.02315
+U-Prithvi,optical,82.22,79.68,Table 1 of arXiv 2601.02315
+Prithvi-CAFE,optical,83.41,81.37,arXiv 2601.02315
+Prithvi-EO-2.0 + GL-FCR (3 seeds),optical,83.07,81.53,"Remote Sensing 2026, 18, 3674"
+SegFormer-B2 (3 seeds),optical,83.36,80.68,"Remote Sensing 2026, 18, 3674"
+SegFormer-B2 + radar CNN,radar + optical,83.45,81.28,"Remote Sensing 2026, 18, 3674"
+"TerraMind-B, S1 + S2",radar + optical,80.58,76.67,"Remote Sensing 2026, 18, 3674"
+"Attention U-Net (256 px, 3 seeds)",radar + optical,76.31,,"Remote Sensing 2026, 18, 3769"
+Attentive U-Net,radar,67.2,,"Yadav et al. 2022, Front. Remote Sens."
+"Fusion network: radar, DEM, permanent water",radar + maps,69.5,,"Yadav et al. 2022, Front. Remote Sens."
+TerraMind-B + GL-FCR,radar,68.81,69.89,"Remote Sensing 2026, 18, 3674"
+SAR only,radar + terrain,67.98,48.32,measured here
+Optical only,optical,83.16,81.96,measured here
+Early fusion,radar + optical + terrain,85.02,81.93,measured here
+Concatenation,radar + optical + terrain,85.85,82.71,measured here
+Cross-attention (ours),radar + optical + terrain,85.5,82.07,measured here

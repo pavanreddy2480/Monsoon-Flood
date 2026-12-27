@@ -1,0 +1,8 @@
+a,b,condition,seeds,diff,low,high,low_events,high_events,p,p_holm
+"Cross-attention (ours), real clouds","Cross-attention (ours), hand labels only",clear 0%,3,6.861,4.359,9.775,4.014,12.712,0.0,0.003
+"Cross-attention (ours), real clouds","Cross-attention (ours), control",clear 0%,3,1.179,0.459,2.051,-0.471,2.128,0.0,0.003
+"Cross-attention (ours), real clouds","Concatenation, real clouds",clear 0%,3,-0.023,-0.598,0.57,-0.541,2.494,0.922,0.922
+"Cross-attention (ours), real clouds","SMAGNet (2026), real clouds",clear 0%,3,1.072,0.165,2.091,-0.437,7.803,0.019,0.038
+"Cross-attention (ours), real clouds","SAR only, hand labels only",clear 0%,3,8.317,5.968,10.963,5.642,20.008,0.0,0.003
+"Cross-attention (ours), real clouds","SAR only, real clouds",clear 0%,3,3.739,2.242,5.591,0.989,15.158,0.0,0.003
+"Cross-attention (ours), real clouds",Otsu on VV,clear 0%,3,48.787,44.086,53.474,20.232,71.977,0.0,0.003

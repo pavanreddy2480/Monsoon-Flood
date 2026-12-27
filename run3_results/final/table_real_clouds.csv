@@ -1,0 +1,7 @@
+,All pixels,Under real cloud or shadow
+Cross-attention (ours) (ft),80.7 ± 1.1,63.8 ± 5.8
+Cross-attention (ours) (stft),81.1 ± 0.1,72.5 ± 1.9
+Concatenation (stft),80.6 ± 1.4,72.4 ± 3.3
+SMAGNet (2026) (stft),83.6 ± 0.7,78.8 ± 2.6
+Optical only (stft),74.7 ± 1.1,56.8 ± 2.1
+SAR only (stft),78.3 ± 2.8,75.2 ± 2.5

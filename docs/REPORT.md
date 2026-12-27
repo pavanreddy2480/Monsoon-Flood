@@ -3,7 +3,7 @@
 **Project report (draft), 27 December 2026**
 Author: _add name, roll number and course_
 
-> **Status.** The main experiments (Sections 4.1 to 4.4) are complete, with three seeds each. Results marked _interim_ still wait for the last training session.
+> **Status.** All 179 planned training runs are finished. The numbers in this report are final unless a run is repeated.
 
 ## Abstract
 
@@ -160,9 +160,9 @@ Bold differences have an interval that excludes zero.
 - **The three fusion designs are level.** Cross-attention brings no measurable gain over concatenation.
 - **The clear-sky gain over optical-only is not a real advantage.** All models here are selected for an average over cloudy and clear images. An optical U-Net trained and selected on clear images only reaches 86.2 ± 0.1 (Section 4.2).
 
-![Water IoU against cloud cover](../run3_results/session3/fig_cloud_curves_ft.png)
+![Water IoU against cloud cover](../run3_results/final/fig_cloud_curves_ft.png)
 
-![Example predictions under 50 % realistic cloud](../run3_results/session3/fig_examples.png)
+![Example predictions under 50 % realistic cloud](../run3_results/final/fig_examples.png)
 
 _Blue: correct water. Red: missed water. Orange: false water. Grey: no label._
 
@@ -224,7 +224,7 @@ Cross-attention with real clouds minus:
 
 | Compared with | All pixels | Only under real cloud | Under real cloud, interval over floods |
 |---|---:|---:|---:|
-| Hand labels only | **+6.9** [4.4, 9.8] | **+17.5** [11.5, 24.7] | [12.8, 38.7] |
+| Hand labels only | **+6.9** [4.4, 9.8] | **+17.5** [11.5, 24.7] | [12.7, 38.7] |
 | Control | **+1.2** [0.5, 2.1] | **+3.3** [1.6, 5.4] | [1.0, 13.5] |
 | Concatenation, same training | 0.0 [−0.6, 0.6] | +0.1 [−0.4, 0.7] | [−1.0, 3.7] |
 | SMAGNet, same training | +1.1 [0.2, 2.1] | −0.6 [−1.5, 0.5] | [−2.3, 6.0] |
@@ -272,43 +272,48 @@ The first two columns use labels drawn on radar, and the last column uses labels
 - **There is a cost in clear sky.** The model scores 8.6 points lower than without the additional floods (interval −17.7 to 0.0). The control loses 7.1 points, so the clouds are not the main reason. The different kind of label is a possible one.
 - **This is not a blind test.** We added training under real clouds after seeing a weak first result on these chips. The independent evidence is Section 4.3. All chips also show a single flood.
 
-### 4.5 Other experiments (interim)
+### 4.5 Other experiments
 
-- **Self-training.** Three of our models label the 4,160 weak chips again, and a new model learns from these labels. With two seeds, this adds 1.0 points in clear sky and 2.7 under full cloud, which is not a clear difference.
-- **Before-flood radar and water history** as extra inputs add nothing measurable to the fusion model.
-- **On the C2S-MS benchmark itself,** ours reaches 81.2 ± 0.6 (two seeds) and SMAGNet 79.6 (one seed), which is not a clear difference. The published SMAGNet value is 86.5, with a different split and longer training.
-- **Without training under real clouds,** but with self-training, SMAGNet was better than ours on the seven unseen floods (83.3 against 81.1, two seeds, p = 0.048).
+All experiments in this section except the ablations and the two single inputs have three seeds.
 
-**Ablations** from the second full run: cross-attention, `hand` labels, one seed, water IoU (%).
+- **Self-training.** Three of our models label the 4,160 weak chips again, and a new model learns from these labels. The scores rise by 1.2 points in clear sky, 2.2 at 50 % and 1.9 at 100 % realistic cloud, which is not a clear difference (all intervals include zero). For the radar-only model the gain is 3.4 points [0.1, 8.4], which does not hold after correction for multiple comparisons (p = 0.39).
+- **Before-flood radar and water history** as extra inputs add nothing measurable to the fusion model (at most 0.3 points on average).
+- **SMAGNet with the same self-training labels** stays behind ours on Sen1Floods11: 81.5 ± 0.3 against 86.7 ± 0.1 in clear sky (+5.2 [2.1, 9.8]) and +6.3 [1.4, 12.2] at 50 % realistic cloud. It uses its published inputs here.
+- **On the C2S-MS benchmark itself,** ours reaches 81.2 ± 0.5 and SMAGNet 80.0 ± 0.5. The difference is not clear (+1.2 [−0.2, 2.6]). The published SMAGNet value is 86.5, with a different split and longer training.
+- **Without training under real clouds,** but with self-training, SMAGNet is **better** than ours on the seven unseen floods: 83.6 against 81.1 over all pixels (−2.5 [−4.6, −0.6], p = 0.022). The order depends on the test set, which again speaks against a claim about the design.
 
-| Version | Clear | 50 % realistic | 100 % realistic |
-|---|---:|---:|---:|
-| Full model | 85.8 | 77.3 | 68.9 |
-| Without cloud augmentation and optical dropout | 86.7 | 43.5 | 37.0 |
-| Without terrain | 85.3 | 75.0 | 66.2 |
-| Raw bands only | 84.9 | 75.9 | 68.7 |
-| Without radar head | 86.0 | 78.1 | 67.7 |
-| Without reliability gate | 86.3 | 78.0 | 69.9 |
+**Ablations:** cross-attention, `hand` labels, one seed, water IoU (%).
 
-Training with synthetic clouds has by far the largest effect. Removing the gate or the radar head does not clearly lower accuracy. In the same run, weak labels from the radar threshold were the worst setting: cross-attention scored 57.8 with them and 83.5 with optical-index labels in clear sky.
+| Version | Clear | 50 % realistic | 100 % realistic | Bolivia, clear |
+|---|---:|---:|---:|---:|
+| Full model | 86.2 | 77.0 | 69.5 | 82.2 |
+| Without cloud augmentation and optical dropout | 86.6 | 49.5 | 48.6 | 82.6 |
+| Without terrain | 85.9 | 76.0 | 66.8 | 81.6 |
+| Raw bands only | 85.4 | 76.3 | 69.1 | 73.6 |
+| Without radar head | 84.4 | 75.9 | 67.4 | 81.3 |
+| Without reliability gate | 85.5 | 77.2 | 68.5 | 81.3 |
+
+Training with synthetic clouds has by far the largest effect. It was just as clear in our earlier run (77.3 with it and 43.5 without it at 50 % realistic cloud). The other differences are within what a repeated run can change, so they are not evidence for or against a component. This includes the reliability gate. One exception may be the engineered features on the unseen Bolivia chips: raw bands score lower there in both of our runs (73.6 against 82.2, and 67.8 against 77.0). With 15 chips and one seed per run, this is a hint and not a result.
+
+**Weak labels.** Labels from the radar threshold are the worst setting: cross-attention scores 57.7 with them and 82.4 with optical-index labels in clear sky (first seed).
 
 ## 5. Case study: Bihar, monsoon 2021
 
-We mapped a 15 × 15 km area of the Kosi and Darbhanga plains on 13 Sentinel-1 dates from June to October 2021. **Hydroperiod** is the share of these dates on which a pixel is mapped as water. It uses only radar input, so that dates with and without a clear optical image are comparable. These maps use the `ft` models, without training under real clouds.
+We mapped a 15 × 15 km area of the Kosi and Darbhanga plains on 13 Sentinel-1 dates from June to October 2021. **Hydroperiod** is the share of these dates on which a pixel is mapped as water. The optical image is not used, so that dates with and without a clear optical image are comparable. These maps use the variant with the highest validation score: self-training with the before-flood radar and water history as extra inputs, without training under real clouds.
 
-![Hydroperiod and seasonal flooding in Bihar](../run3_results/session3/fig_hydroperiod.png)
+![Hydroperiod and seasonal flooding in Bihar](../run3_results/final/fig_hydroperiod.png)
 
-The mapped water area rises from 23 km² on 3 June to a peak of 171 km² on 21 July, falls to 52 km² on 1 October, and rises again to 114 km² on 25 October. We have not checked the cause of the second rise.
+The mapped water area rises from 21 km² on 3 June to a peak of 166 km² on 21 July, falls to 56 km² on 1 October, and rises again to 104 km² on 25 October. We have not checked the cause of the second rise.
 
-![Mapped water area over the season](../run3_results/session3/fig_water_area.png)
+![Mapped water area over the season](../run3_results/final/fig_water_area.png)
 
 There are no hand labels here, so we compared three maps on the clear pixels of the seven dates that had a usable optical image within three days:
 
 | Map | Total water area on clear pixels | Relative to the water index |
 |---|---:|---:|
 | Water index (MNDWI > 0) | 701 km² | 100 % |
-| Our model, radar and optical | 551 km² | 79 % |
-| Our model, radar only | 388 km² | 55 % |
+| Our model, radar and optical | 534 km² | 76 % |
+| Our model, radar image only | 397 km² | 57 % |
 
 A simple index can mark wet ground as water: on the labelled test chips, a similar rule (NDWI or MNDWI above 0) has a precision of only 67 %. The true gap is therefore probably smaller. Even so, the hydroperiod map is best read as a low estimate.
 
@@ -339,7 +344,7 @@ Fusing radar and optical imagery makes flood maps robust to partial cloud. On fl
 
 ## Reproducibility
 
-The full experiment is in [`monsoon_flood_mapping.ipynb`](../monsoon_flood_mapping.ipynb). Tables and figures are in [`run3_results/session3/`](../run3_results/session3), and the ablations of the second run in [`run2_results/`](../run2_results). [`COMPARISON_PLAN.md`](COMPARISON_PLAN.md) lists the published scores, their sources and the claims that the results support. A plain-language explanation is in [`PROJECT_EXPLAINED.md`](PROJECT_EXPLAINED.md).
+The full experiment is in [`monsoon_flood_mapping.ipynb`](../monsoon_flood_mapping.ipynb). Tables and figures are in [`run3_results/final/`](../run3_results/final), and an earlier complete run in [`run2_results/`](../run2_results). [`COMPARISON_PLAN.md`](COMPARISON_PLAN.md) lists the published scores, their sources and the claims that the results support. A plain-language explanation is in [`PROJECT_EXPLAINED.md`](PROJECT_EXPLAINED.md).
 
 ## References
 

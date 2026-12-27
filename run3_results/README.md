@@ -1,6 +1,6 @@
-# Version 3 results after three sessions
+# Version 3 results (final)
 
-142 of 179 planned runs are finished. **The experiments in tables 1 to 3 are complete, with three seeds each** unless a table says otherwise. Still open: the third seed of self-training, two seeds of SMAGNet on C2S-MS, and the one-seed ablations. Files: [`session3`](session3) (all finished runs, use these), [`session2`](session2) and [`session1`](session1) (older).
+**All 179 planned runs are finished**, with three seeds each unless a table says otherwise. The ablations and the SegFormer and Prithvi rows of the scoring check have one seed. Files: [`final`](final). The folders `session1` to `session3` hold the older, partial results.
 
 Water IoU in %, mean ± standard deviation over seeds. Differences are given with a 95 % interval over chips; p-values are Holm-corrected. "Synthetic cloud" is opaque simulated cloud that the model is not told about.
 
@@ -73,9 +73,10 @@ U-Net and SegFormer come out about 2 points above the literature and Prithvi 2 t
 ## 4. Other findings
 
 * Cross-attention and concatenation are not clearly different in any planned comparison.
-* Self-training adds 1.0 to 2.7 points (2 seeds), not a clear difference. Water history and the before-flood radar add nothing for the fusion model.
-* On C2S-MS itself ours has 81.2 ± 0.6 (2 seeds) and SMAGNet 79.6 (1 seed), not a clear difference. The published SMAGNet value is 86.5, with another split and longer training.
-* With self-training and without real clouds in training, SMAGNet was better than ours on the 7 new floods (83.3 against 81.1, 2 seeds, p = 0.048).
+* Self-training adds 1.2 to 2.2 points, not a clear difference. Water history and the before-flood radar add nothing measurable for the fusion model.
+* On C2S-MS itself ours has 81.2 ± 0.5 and SMAGNet 80.0 ± 0.5, not a clear difference (+1.2 [−0.2, 2.6]). The published SMAGNet value is 86.5, with another split and longer training.
+* With self-training and **without** real clouds in training, SMAGNet is better than ours on the 7 new floods (83.6 against 81.1, p = 0.022).
+* Ablations (one seed): without synthetic clouds in training, the score at 50 % synthetic cloud falls from 77.0 to 49.5. Removing the gate, the radar head, terrain or the engineered features changes scores by no more than a repeated run can, except on Bolivia, where raw bands score 73.6 and the full model 82.2.
 
 ---
 
