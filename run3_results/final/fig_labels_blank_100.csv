@@ -1,0 +1,6 @@
+,otsu,s2,agree,hand,ft
+SAR only,58.67,69.11,65.14,68.63,69.39
+Optical only,0.0,12.38,12.5,9.33,9.91
+Early fusion,,67.71,,67.62,66.27
+Concatenation,,70.28,,67.5,68.29
+Cross-attention (ours),58.97,68.74,63.81,69.06,66.28

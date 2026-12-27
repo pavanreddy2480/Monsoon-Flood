@@ -1,0 +1,12 @@
+a,b,condition,seeds,diff,low,high,low_events,high_events,p,p_holm
+"Cross-attention (ours), real clouds",Cross-attention (ours),clear 0%,3,6.444,2.918,10.271,,,0.002,0.012
+"Cross-attention (ours), real clouds",Concatenation,clear 0%,3,7.008,3.308,11.063,,,0.001,0.008
+"Cross-attention (ours), real clouds",SMAGNet (2026),clear 0%,3,8.499,4.074,13.342,,,0.002,0.01
+"Cross-attention (ours), real clouds",Optical only,clear 0%,3,12.747,9.116,17.073,,,0.0,0.004
+"Cross-attention (ours), real clouds",SAR only,clear 0%,3,16.62,11.493,22.303,,,0.0,0.004
+"Cross-attention (ours), real clouds","Cross-attention (ours), control",clear 0%,3,1.087,-0.062,2.336,,,0.062,0.063
+"Cross-attention (ours), real clouds","Concatenation, real clouds",clear 0%,3,2.105,0.215,4.338,,,0.032,0.063
+"Cross-attention (ours), real clouds","SMAGNet (2026), real clouds",clear 0%,3,4.912,1.093,9.093,,,0.011,0.034
+"Cross-attention (ours), real clouds","SAR only, real clouds",clear 0%,3,6.904,3.775,10.564,,,0.0,0.004
+"Cross-attention (ours), real clouds","Otsu on VV (IIT Roorkee, Patna)",clear 0%,3,11.48,5.295,17.948,,,0.0,0.004
+"Cross-attention (ours), real clouds",Tile Otsu + HAND (NRSC/ISRO),clear 0%,3,9.572,3.31,16.126,,,0.005,0.019

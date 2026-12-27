@@ -1,0 +1,8 @@
+,clear 0%,blank 25%,blank 50%,blank 75%,blank 100%,real 25%,real 50%,real 75%,real 100%,Bolivia
+Full model,86.2,82.1,77.8,73.7,69.1,81.5,77.0,73.1,69.5,82.2
+Without reliability gate,85.5,81.9,78.2,73.6,68.5,81.1,77.2,72.6,68.5,81.3
+Without radar head,84.4,81.0,77.0,72.5,67.1,80.4,75.9,71.6,67.4,81.3
+Without cloud augmentation and optical dropout,86.6,72.9,63.7,54.2,46.8,55.4,49.5,48.8,48.6,82.6
+Raw bands only (no engineered features),85.4,80.9,76.9,73.1,69.3,80.3,76.3,72.4,69.1,73.6
+Without terrain features,85.9,81.1,76.7,72.3,67.0,80.6,76.0,71.6,66.8,81.6
+Concatenation instead of attention,84.4,80.9,76.2,71.8,67.5,79.8,74.8,70.6,66.9,82.9
